@@ -43,7 +43,7 @@
 ### 0.3 当前待同步快照（2026-12-14，EXP-17 时点）
 
 - ✅ **1401 → new disk (E:) 已同步（2026-12-15，Windows 侧执行）**：同步前已备份 E: 旧版 `E:\EFI\OC\config.plist.bakup_before_sync_20261215`（64138B/`C97103B0…6FA7A`，EXP-16 版）与 `E:\EFI\hackintosh.md.bakup_before_sync_20261215`（101413B），备份哈希与覆盖前一致；同步文件：`hackintosh.md` + `EFI\OC` 整包（robocopy，只增改不删 E: 独有旧备份，含新版蓝牙三件/ForbiddenItlwm/BTLEAdvFixup）；校验：两边 config 64639B/`4A811BFA…15F5CBA7E`、md 两边哈希一致、XML 通过、Resolution=1920x1080、ResizeAppleGpuBars=-1、boot-args 尾 `-btlfxallowanyaddr -btleadv`。
-- ⏳ **ESP（200MB）待同步**：当前 Windows 会话非管理员，无法 `mountvol S: /s`；待管理员 PowerShell 按 0.4 手册第 1–4 步（先备份 ESP 旧 config 并记录其哈希，只同步 `OC` + 单个 `BOOTx64.efi`，绝不覆盖 `Microsoft`）或在 macOS 磁盘工具挂载 `disk0s1` 后按 0.4 macOS 替代法同步，再做拔 U 盘验收并回填本行。
+- ✅ **ESP（200MB）已同步（2026-12-15）**：管理员脚本执行（日志 `E:\esp-sync.log`）——ESP 原无 `OC\config.plist`（无旧版可备份，`Microsoft` 未动）；同步 `OC` 整包 141 文件 64.24MB + `BOOT\BOOTx64.efi`；同步后校验 F:/E:/S: 三处 config 均为 64639B/`4A811BFA…15F5CBA7E`，已卸载 `S:`。**拔 U 盘验收待做**：关机拔 1401 → 硬盘 UEFI 入口进 OC → macOS 登录 + 蓝牙/WiFi 核验，结果回填本行。
 - ✅ **Git 存档（2026-12-15，Windows 侧执行）**：`E:\EFI` 已建 git 仓库（工作区即 new disk 副本）；F: 的 82 份 OC 日志、整个 `NullMoth\`（pkgroot、安装包、历次 exp/harvest 脚本与结果日志、system-profile.json、ref 参考区）、`com.apple.recovery.boot` 与 6 份 `hackintosh.md.bakup_*` 已全量拷入 `E:\EFI\archive-1401usb\` 本地存档（仅排除 macOS/Windows 元数据杂项 `.Spotlight-V100`、`.fseventsd`、`System Volume Information`、`._*`）；远端仅保留精选 `tools\`（archive 整目录已于当日应用户要求移出追踪并 amend + force-push，见 0.5 C/D 类）。此后 EFI 改动仍按 0.2 顺序：当前系统侧改 F: 源 → 同步 E: → 在 E: 仓库提交（文档先行、config 验证后扩散不变）。EXP-17/18/19 结论与 HW-01/HW-02 更新/回滚见第 6 节尾部、第 8 节。
 - 🔁 若在 Windows 侧发现两份文档哈希不一致：以 1401 这份为源（更新、含 EXP-17 行），先备份 E: 旧版（`hackintosh.md.bakup_before_syncorder` 同名规则）再覆盖。
 
@@ -86,7 +86,7 @@ mountvol S: /d
 
 **macOS 替代法（只能同步 ESP 那一份，E: 在 mac 下只读仍需 Windows 补）**：打开「磁盘工具」→ 选中 200MB 分区 →「装载」→ 用访达把 `/Volumes/1401/EFI/OC` 里的内容拷入 ESP 的 `EFI/OC` 覆盖，再把 `/Volumes/1401/EFI/BOOT/BOOTx64.efi` 拷入 ESP 的 `EFI/BOOT` 覆盖 → 推出该分区。终端等价：`sudo mount -t msdos /dev/disk0s1 /Volumes/ESP`（需输入开机密码）拷完 `sudo umount /Volumes/ESP`。
 
-**当前状态（记录时，2026-12-15）**：双边已同步、ESP 待同步——1401 与 E:（new disk）的 config 均为 64639B/`4A811BFA…15F5CBA7E`（EXP-19+HW-01+HW-02）、`hackintosh.md` 两边哈希一致（2026-12-15 Windows 侧同步，E: 旧版已备份为 `*_before_sync_20261215`）；ESP（200MB）现行版本未核、尚未同步（需管理员 `mountvol` 或 macOS 磁盘工具挂载后按 0.4 执行 OC+BOOTx64.efi 同步并验哈希），同步后做拔盘验收再三方一致。
+**当前状态（记录时，2026-12-15）**：三方 config 已一致（64639B/`4A811BFA…15F5CBA7E`，EXP-19+HW-01+HW-02）——1401、E:、ESP 三处哈希相同（ESP 2026-12-15 经管理员脚本同步，原无旧 OC 可备份，`Microsoft` 未动，日志 `E:\esp-sync.log`），`hackintosh.md` 1401/E: 两边一致。剩余验收：拔 U 盘从硬盘入口进 OC→macOS 登录 + 蓝牙/WiFi 核验（待用户实测后回填本行三方已验收）。
 
 ### 0.5 文件清单：ESP 部署范围与远端分发（2026-12-15 建仓时定版）
 
