@@ -12,5 +12,7 @@ archive-1401usb/
 # Real SMBIOS must never reach a public remote:
 OC/config.plist
 OC/config.plist.bakup_*
+# Third-party UTBMap copy enabled in OC (local only, see 0.5 D):
+OC/Kexts/UTBMap.kext/
 # Third-party reference EFI (no redistribution licence stated; local archive only):
 tools/ref_B760M_Aorus_Elite_AX_Jonnnnnah_Sonoma/
