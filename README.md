@@ -34,7 +34,7 @@
 | 蓝牙 | AX211 Bluetooth（USB `8087:0033`，地址尾号 …:61，完整值已脱敏） | IntelBluetoothFirmware 2.5.3 + IntelBTPatcher 2.5.3 + BlueToolFixup 2.7.6 热修复 |
 | 声卡 | Realtek ALC897（`10EC:0897`，PCH HD Audio `8086:7A50`） | NullMoth `NMXAudio`（非 AppleALC），前后模拟口与蓝牙耳机 HFP 均正常 |
 | 存储 | NVMe SSD（SM2267XT）+ SATA 硬盘；U 盘 1401（Kingston 124GB FAT32）为安装/救援盘 | macOS APFS 与 Windows 双系统；新 disk 400GB 数据卷（E:） |
-| USB | B760 PCH USB + ITE 控制器 | 当前用 UTBDefault 通用映射；定制 UTBMap 与睡眠为 HW-03 待办 |
+| USB | B760 PCH USB + ITE 控制器 | HW-03 已启用同款板参考 UTBMap（v1.1，SS/HS 全端口实测枚举）；睡眠待 HW-04 |
 
 ### BIOS 设置（实测基线）
 
@@ -89,7 +89,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 | NVMeFix 1.1.4 | NVMe 电源状态（双系统共用同一盘时保持开启） |
 | RestrictEvents 1.1.7 | 屏蔽升级提示等 |
 | RTL812xLucy 1.1.1 | 2.5GbE 有线网卡（en0） |
-| USBToolBox 1.2.0 + UTBDefault | 通用 USB 映射（HW-03 再做定制 UTBMap） |
+| USBToolBox 1.2.0 + UTBMap v1.1 | HW-03 起改用定制映射（SS 口可枚举的关键修复，已验证）；UTBDefault 文件夹保留作回滚；UTBMap 来源为同款板参考 EFI，按仓库约定只存本地、不随仓库分发 |
 | IntelBluetoothFirmware 2.5.3 | AX211 蓝牙固件加载 |
 | IntelBTPatcher 2.5.3 | 蓝牙补丁——注意 HW-02 后被禁用（见下） |
 | BlueToolFixup 2.7.6（热修复版） | Tahoe 蓝牙修复，配 `-btlfxallowanyaddr` |
@@ -110,8 +110,8 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 | 有线网络 | ✅ | en0 正常 |
 | 音频 | ✅ | ALC897 模拟口 + 蓝牙耳机均正常（NullMoth NMXAudio） |
 | 双系统时钟 | 🟡 | Windows 侧已修（`RealTimeIsUniversal=1` + W32Time 自动对时）；macOS 侧待来回切换验证 |
-| 睡眠/唤醒 | ❓ 未验证 | 排在最后；同款板案例作者注记睡眠只能唤醒一次 |
-| USB 端口映射 | 🟡 | 通用映射可用（已插设备可枚举）；定制 UTBMap、睡眠为 HW-03 待办 |
+| 睡眠/唤醒 | ❓ 未正式验证 | 当前以 `pmset -a sleep 0 displaysleep 0 disksleep 0 powernap 0` 禁自动休眠运行（用户决定暂缓，拟 HW-04）；同款板案例注记只能唤醒一次，手动睡眠菜单未测 |
+| USB 端口映射 | ✅（HW-03） | UTBMap 已启用并回归通过（Kingston 后置5 SS 5Gbps、DT101 II HS、蓝牙内接口等基线设备全保留）；睡眠仍未正式测（当前 `pmset sleep 0` 等禁自动休眠，见台账 HW-03 条） |
 | 系统更新 | ⚠️ 需谨慎 | 更新前须先以无 `-btleadv`（或禁用 BTLEAdvFixup）启动一次，并核对新 build 是否在支持列表；BlueToolFixup 与增量 OTA 有已知冲突，优先用完整安装包更新 |
 
 ## 从零复现要点
@@ -128,14 +128,14 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 2. **卡 Logo（EXP-06b→09）**：撕裂没了但停在 Logo。用恢复终端只读核查（脚本见 `tools/exp09-audit.sh`、结果 `tools/exp09b-result.log`）：固件/kext/KC/权限全对、无 panic、无 WindowServer 崩溃报告，bootguard 的“桌面已起来”只是进程存活 45 秒而非肉眼验收。安全模式能正常登录（EXP-10），证明基座清白、故障在呈现层。
 3. **BAR1 预算耗尽（EXP-11）**：安全模式翻统一日志（`tools/exp11-safemode-harvest.sh`）发现：模式设置成功，但随后 8MiB 显存分配被 `BAR1 budget spent` 无限拒绝（两分钟内逾万次）、硬件 vblank 被拒，画面停在开机帧缓冲。
 4. **转折点（EXP-16→17）**：降开机分辨率到 1024x768 后**首次登录成功**；OC 日志随即给出真凶——`RBAR … sizing 0 results setting from 8 to 6`：固件 BAR1 本是 256MB（档位 8），是 `ResizeAppleGpuBars=0` 把它缩到了最低档 64MB。改 `-1` 后 BAR1 恢复 256MB、预算扩至 218MB、该次启动零拒绝。这是本机最关键的一行配置差异，注脚：节点 10「0 = 缩到 256MB」的旧结论只适用于 BIOS 已开 ReBAR 的场景，本机无此选项时该 quirk 是在**主动缩小**。
-5. **收尾与洗清（EXP-18/19/14/12）**：删 `-nvkmsnosmooth` 无改善（洗清）；1920 直开后主画面干净但 Dock 仍花、预算约 2 分钟再打满；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。其后转外设：HW-01 蓝牙、HW-02 无线均验证通过。
+5. **收尾与洗清（EXP-18/19/14/12）**：删 `-nvkmsnosmooth` 无改善（洗清）；1920 直开后主画面干净但 Dock 仍花、预算约 2 分钟再打满；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。其后转外设：HW-01 蓝牙、HW-02 无线、HW-03 USB 映射（UTBMap 修复 SS 口不枚举）均验证通过。
 
 ## 仓库结构
 
 ```
 BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
 OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
-tools/           历次诊断脚本与结果日志（exp09–exp15）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json、ref 参考（UTBMap，仅供 HW-03 对照勿直接启用）
+tools/           历次诊断脚本与结果日志（exp09–exp15）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
 hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）
 ```
 
