@@ -1,0 +1,468 @@
+EXP-11 safe-mode harvest (reading previous NORMAL boots' logs)
+Run at: Mon Dec 14 05:03:00 PST 2026
+User: will
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+ 5:03  up 6 mins, 2 users, load averages: 2.39 2.15 1.12
+
+===== boot-args / SIP / NullMoth NVRAM =====
+boot-args	-v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+System Integrity Protection status: unknown (Custom Configuration).
+
+Configuration:
+	Apple Internal: disabled
+	Kext Signing: disabled
+	Filesystem Protections: disabled
+	Debugging Restrictions: enabled
+	DTrace Restrictions: enabled
+	NVRAM Protections: disabled
+	BaseSystem Verification: enabled
+
+This is an unsupported configuration, likely to break in the future and leave your machine in an unknown state.
+nullmoth-nv-ok	1
+
+===== driver version / bootguard tail =====
+3.4.1
+Sun Dec 13 06:22:18 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 06:56:48 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 07:35:18 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 07:49:36 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 08:03:05 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 08:23:58 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Sun Dec 13 08:31:59 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Mon Dec 14 02:51:30 PST 2026 the desktop came up and stayed up (WindowServer 194 for 45 s); this start counts as good
+Mon Dec 14 04:47:00 PST 2026 the desktop came up and stayed up (WindowServer 226 for 45 s); this start counts as good
+Mon Dec 14 04:57:56 PST 2026 the desktop came up and stayed up (WindowServer 226 for 45 s); this start counts as good
+
+===== Previous boots: kernel NVRM/GSP messages (last 1 day, all levels) =====
+(scanning the log store; this can take a few minutes)
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: primary layer: formats 0x9ffffefff X8R8G8B8 SUPPORTED | compModes 0x1 OPAQUE ok | contiguousPhysMappings 1
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: declareEventInterest ok (dpy-changed | dynamic-dpy-connected | flip-occurred)
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: declareEventInterest ok (dpy-changed | dynamic-dpy-connected | flip-occurred)
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: index 2: only 1 display(s) connected -- nothing to drive, not starting
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: index 2: only 1 display(s) connected -- nothing to drive, not starting
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: index 2: spare framebuffer instance (a display-less index) -- not started, expected
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: index 2: spare framebuffer instance (a display-less index) -- not started, expected
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: fb3: a display appeared after boot -- the connect interrupt will be fired once the head has a mode
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: fb3: a display appeared after boot -- the connect interrupt will be fired once the head has a mode
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: reusing the shared NvKmsKapiDevice
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: reusing the shared NvKmsKapiDevice
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: device: heads 4 connectors 7 pitchAlignment 256 hasVideoMemory 1 max 65535x65535
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: device: heads 4 connectors 7 pitchAlignment 256 hasVideoMemory 1 max 65535x65535
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: vtFb (NVKMS's view of the console fb): base 0x40000000 size 8847360
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: vtFb (NVKMS's view of the console fb): base 0x40000000 size 8847360
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: primary layer: formats 0x9ffffefff X8R8G8B8 SUPPORTED | compModes 0x1 OPAQUE ok | contiguousPhysMappings 1
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: primary layer: formats 0x9ffffefff X8R8G8B8 SUPPORTED | compModes 0x1 OPAQUE ok | contiguousPhysMappings 1
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: declareEventInterest ok (dpy-changed | dynamic-dpy-connected | flip-occurred)
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: declareEventInterest ok (dpy-changed | dynamic-dpy-connected | flip-occurred)
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: only 1 display(s) connected -- nothing to drive, not starting
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: only 1 display(s) connected -- nothing to drive, not starting
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: spare framebuffer instance (a display-less index) -- not started, expected
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: index 3: spare framebuffer instance (a display-less index) -- not started, expected
+2026-12-14 02:52:31.980 Df kernel[0:3c2] (NVRMFB) NVRM-fb: enableController
+2026-12-14 02:52:31.980 Df kernel[0:3c2] (NVRMFB) NVRM-fb: enableController
+2026-12-14 02:52:32.048 Df kernel[0:3c2] (NVRMFB) NVRM-fb: first accepted primary flip on head 0, 0 ms after enableController (0 rejected before it) [bootstrap]
+2026-12-14 02:52:32.048 Df kernel[0:3c2] (NVRMFB) NVRM-fb: first accepted primary flip on head 0, 0 ms after enableController (0 rejected before it) [bootstrap]
+2026-12-14 02:52:32.048 Df kernel[0:3c2] (NVRMFB) NVRM-fb: applyModeSetConfig -> 1 (flipResult 0)
+2026-12-14 02:52:32.048 Df kernel[0:3c2] (NVRMFB) NVRM-fb: applyModeSetConfig -> 1 (flipResult 0)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: framebufferConsoleDisabled() sent -- NVKMS releases the old GOP console
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: framebufferConsoleDisabled() sent -- NVKMS releases the old GOP console
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'vbl ' -> VBL REGISTERED (proc set)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'vbl ' -> VBL REGISTERED (proc set)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'dci ' -> CONNECT REGISTERED
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'dci ' -> CONNECT REGISTERED
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: the connect interrupt owed since the mode set fires now that the handler is registered
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: the connect interrupt owed since the mode set fires now that the handler is registered
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'dpir' -> REFUSED (unsupported)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'dpir' -> REFUSED (unsupported)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'hdci' -> REFUSED (unsupported)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: registerForInterruptType 'hdci' -> REFUSED (unsupported)
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: the display nub has no attributes from WindowServer yet
+2026-12-14 02:52:32.052 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: the display nub has no attributes from WindowServer yet
+2026-12-14 02:52:32.053 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram: attempt 0 phys 0x40000000 OVERLAPS THE CONSOLE — parking it and rolling again
+2026-12-14 02:52:32.053 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram: attempt 0 phys 0x40000000 OVERLAPS THE CONSOLE — parking it and rolling again
+2026-12-14 02:52:32.055 Df kernel[0:3c2] (NVRMFB) NVRM-fb: cursor conversion declined 1 (discovery or unsupported image)
+2026-12-14 02:52:32.055 Df kernel[0:3c2] (NVRMFB) NVRM-fb: cursor conversion declined 1 (discovery or unsupported image)
+2026-12-14 02:52:32.064 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 refresh rate from NVKMS: 1920x1080 @60 Hz (pclk 148500000) as dt 0x10000
+2026-12-14 02:52:32.065 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 refresh rate from NVKMS: 1920x1080 @60 Hz (pclk 148500000) as dt 0x10000
+2026-12-14 02:52:32.153 Df kernel[0:25f] (NVRMFB) NVRM-fb: fb0 -> connect interrupt (the framework's registered handler)
+2026-12-14 02:52:32.153 Df kernel[0:25f] (NVRMFB) NVRM-fb: fb0 -> connect interrupt (the framework's registered handler)
+2026-12-14 02:52:32.544 Df kernel[0:3c2] (NVRMFB) NVRM-fb: setDetailedTimings: boot raster 1920x1080@60 is dt 0x80001000 -- that is the current mode now (no modeset)
+2026-12-14 02:52:32.544 Df kernel[0:3c2] (NVRMFB) NVRM-fb: setDetailedTimings: boot raster 1920x1080@60 is dt 0x80001000 -- that is the current mode now (no modeset)
+2026-12-14 02:52:32.544 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 36 timing(s) installed (36 from macOS, 0 refresh rates from NVKMS; 0 malformed, 36 offered), current 0x80001000, EDID matches so far 51
+2026-12-14 02:52:32.544 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 36 timing(s) installed (36 from macOS, 0 refresh rates from NVKMS; 0 malformed, 36 offered), current 0x80001000, EDID matches so far 51
+2026-12-14 02:52:32.549 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x1 depth 0 (current 0x80001000)
+2026-12-14 02:52:32.549 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x1 depth 0 (current 0x80001000)
+2026-12-14 02:52:32.551 Df kernel[0:3c2] (NVRMFB) NVRM-fb: switchMode 0x1: test 1920x1080 -> raster 1920x1080 @60000 mHz pclk 148500000 rotation 0x0 -> 1 (flipResult 0)
+2026-12-14 02:52:32.551 Df kernel[0:3c2] (NVRMFB) NVRM-fb: switchMode 0x1: test 1920x1080 -> raster 1920x1080 @60000 mHz pclk 148500000 rotation 0x0 -> 1 (flipResult 0)
+2026-12-14 02:52:32.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: switchMode 0x1: COMMIT 1920x1080 -> raster 1920x1080 @60000 mHz pclk 148500000 rotation 0x0 -> 1 (flipResult 0)
+2026-12-14 02:52:32.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: switchMode 0x1: COMMIT 1920x1080 -> raster 1920x1080 @60000 mHz pclk 148500000 rotation 0x0 -> 1 (flipResult 0)
+2026-12-14 02:52:32.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 32 mode ticks (try 1)
+2026-12-14 02:52:32.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 32 mode ticks (try 1)
+2026-12-14 02:52:34.142 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 1: 8x8 hot 4,4 plane 256
+2026-12-14 02:52:34.142 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 1: 8x8 hot 4,4 plane 256
+2026-12-14 02:52:34.142 Df kernel[0:3c2] (NVRMFB) NVRM-fb: cursor apply 0: ok 1 rc 0 at 0,0 visible 0
+2026-12-14 02:52:34.142 Df kernel[0:3c2] (NVRMFB) NVRM-fb: cursor apply 0: ok 1 rc 0 at 0,0 visible 0
+2026-12-14 02:52:34.143 Df kernel[0:25f] (NVRMFB) NVRM-fb: cursor apply 1: ok 1 rc 0 at -4,-4 visible 0
+2026-12-14 02:52:34.143 Df kernel[0:25f] (NVRMFB) NVRM-fb: cursor apply 1: ok 1 rc 0 at -4,-4 visible 0
+2026-12-14 02:52:34.143 Df kernel[0:25f] (NVRMFB) NVRM-fb: cursor apply 2: ok 1 rc 0 at 12,12 visible 1
+2026-12-14 02:52:34.143 Df kernel[0:25f] (NVRMFB) NVRM-fb: cursor apply 2: ok 1 rc 0 at 12,12 visible 1
+2026-12-14 02:52:34.154 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: no display nub to offer the rotated sizes to
+2026-12-14 02:52:34.154 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0: no display nub to offer the rotated sizes to
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: setDetailedTimings: boot raster 1920x1080@60 is dt 0x80002000 -- that is the current mode now (no modeset)
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: setDetailedTimings: boot raster 1920x1080@60 is dt 0x80002000 -- that is the current mode now (no modeset)
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 24 timing(s) installed (24 from macOS, 0 refresh rates from NVKMS; 0 malformed, 24 offered), current 0x80002000, EDID matches so far 88
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 24 timing(s) installed (24 from macOS, 0 refresh rates from NVKMS; 0 malformed, 24 offered), current 0x80002000, EDID matches so far 88
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x80002000 depth 0 (current 0x80002000)
+2026-12-14 02:52:34.622 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x80002000 depth 0 (current 0x80002000)
+2026-12-14 02:52:35.017 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: the mode on the head (raster 1920x1080, desktop 0x0, rotation 0x0) is dt 0x80003000 now, was 0x80002000
+2026-12-14 02:52:35.017 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: the mode on the head (raster 1920x1080, desktop 0x0, rotation 0x0) is dt 0x80003000 now, was 0x80002000
+2026-12-14 02:52:35.017 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 24 timing(s) installed (24 from macOS, 0 refresh rates from NVKMS; 0 malformed, 24 offered), current 0x80003000, EDID matches so far 125
+2026-12-14 02:52:35.017 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDetailedTimings: 24 timing(s) installed (24 from macOS, 0 refresh rates from NVKMS; 0 malformed, 24 offered), current 0x80003000, EDID matches so far 125
+2026-12-14 02:52:35.019 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x80003000 depth 0 (current 0x80003000)
+2026-12-14 02:52:35.019 Df kernel[0:3c2] (NVRMFB) NVRM-fb: fb0 setDisplayMode 0x80003000 depth 0 (current 0x80003000)
+2026-12-14 02:52:35.058 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 2: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:35.058 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 2: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:36.059 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 3: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:36.059 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 3: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:36.471 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 4: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:36.471 Df kernel[0:3c2] (NVRMFB) NVRM-fb: K8 cursor image 4: 32x64 hot 5,5 plane 256
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:36.495 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.495 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.499 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.499 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:37.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 332 mode ticks (try 2)
+2026-12-14 02:52:37.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 332 mode ticks (try 2)
+2026-12-14 02:52:40.204 Df kernel[0:b86] NVRM-xnu: post #1000 caller chain (nv_post_event at 0xffffff7faa08bcc0, isr-thread 1)
+Backtrace 0xffffff7f97183d02 0xffffff7f97183dd8 0xffffff7f96eec136 0xffffff7f9708e045 0xffffff7f96ff2c1f 0xffffff7f96fee999 0xffffff7f96fee64e
+2026-12-14 02:52:40.204 Df kernel[0:b86]          com.nullmoth.NVRM(3.4.1)[7B01D80D-3770-32C3-BB83-CF871C78E78D]@0xffffff7f96e7a000->0xffffff7f97c9afff
+2026-12-14 02:52:40.834 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#256) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:40.834 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#256) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:42.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 632 mode ticks (try 3)
+2026-12-14 02:52:42.574 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 632 mode ticks (try 3)
+2026-12-14 02:52:44.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#512) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:44.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#512) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:46.180 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#768) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:46.180 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#768) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:47.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 932 mode ticks (try 4)
+2026-12-14 02:52:47.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 932 mode ticks (try 4)
+2026-12-14 02:52:48.330 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1024) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:48.330 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1024) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:50.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1280) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:50.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1280) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:52.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 5)
+2026-12-14 02:52:52.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 5)
+2026-12-14 02:52:52.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1536) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:52.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1536) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:54.949 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1792) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:54.949 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1792) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:57.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2048) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:57.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2048) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:57.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 6)
+2026-12-14 02:52:57.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 6)
+2026-12-14 02:52:59.230 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2304) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:59.230 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2304) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:00.665 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2560) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:00.665 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2560) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:01.979 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2816) — BAR1 budget spent (36700160 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:01.979 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2816) — BAR1 budget spent (36700160 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:02.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 7)
+2026-12-14 02:53:02.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 7)
+2026-12-14 02:53:04.116 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3072) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:04.116 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3072) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:06.263 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3328) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:06.264 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3328) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:07.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 8)
+2026-12-14 02:53:07.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 8)
+2026-12-14 02:53:08.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3584) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:08.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3584) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:10.531 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3840) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:10.531 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3840) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:12.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 9)
+2026-12-14 02:53:12.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 9)
+2026-12-14 02:53:12.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4096) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:12.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4096) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:15.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4352) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:15.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4352) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:17.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4608) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:17.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4608) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:17.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 10)
+2026-12-14 02:53:17.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 10)
+2026-12-14 02:53:19.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4864) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:19.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4864) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:21.448 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5120) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:21.448 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5120) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:22.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 11)
+2026-12-14 02:53:22.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays, trying again after 1 latched flips, 1000 mode ticks (try 11)
+2026-12-14 02:53:23.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5376) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:23.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5376) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:25.947 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5632) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:25.947 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5632) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:27.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays after 1 latched flips, 1000 mode ticks (try 12)
+2026-12-14 02:53:27.575 Df kernel[0:25f] (NVRMFB) NVRM-fb: hw vblank on head 0: REFUSED by NVKMS - timer stays after 1 latched flips, 1000 mode ticks (try 12)
+2026-12-14 02:53:28.096 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5888) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:28.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5888) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:30.246 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6144) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:30.246 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6144) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:32.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6400) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:32.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6400) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:34.532 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6656) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:34.532 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6656) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:36.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6912) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:36.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6912) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:39.036 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7168) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:39.036 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7168) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:41.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7424) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:41.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7424) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:43.314 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7680) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:43.314 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7680) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:45.466 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7936) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:45.466 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7936) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:47.598 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8192) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:47.598 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8192) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:49.963 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8448) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:49.963 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8448) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:52.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8704) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:52.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8704) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:54.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8960) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:54.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8960) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:56.381 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9216) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:56.381 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9216) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:58.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9472) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:58.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9472) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:00.385 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9728) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:00.385 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9728) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:01.583 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9984) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:01.583 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9984) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:03.413 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10240) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:03.413 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10240) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:05.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10496) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:05.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10496) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:07.915 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10752) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:07.915 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10752) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:10.049 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11008) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:10.049 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11008) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:12.182 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:12.182 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:14.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:14.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:16.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:16.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:18.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:18.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:20.964 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:20.964 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:23.114 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:23.114 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:25.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:25.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:27.382 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:27.382 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:29.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:29.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:31.866 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:31.866 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:34.014 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:34.014 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:36.146 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:36.146 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:38.297 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:38.297 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 04:46:15.319 Df kernel[0:7bd] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+2026-12-14 04:46:15.319 Df kernel[0:7ba] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+2026-12-14 04:57:11.576 Df kernel[0:777] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+2026-12-14 04:57:11.576 Df kernel[0:77a] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+(end of kernel NVRM/GSP harvest)
+
+===== Previous boots: WindowServer / loginwindow errors (last 1 day) =====
+2026-12-14 05:00:56.365 Df WindowServer[226:24c9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:00:56.365 Df WindowServer[226:24c9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:06.002 Df WindowServer[226:2803] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:06.002 Df WindowServer[226:2803] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:12.865 Df WindowServer[226:2ba7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:12.866 Df WindowServer[226:2ba7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:15.678 Df WindowServer[226:2de6] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:15.678 Df WindowServer[226:2de6] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:17.232 Df WindowServer[226:2ba7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:17.232 Df WindowServer[226:2ba7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:19.822 Df WindowServer[226:2de7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:19.822 Df WindowServer[226:2de7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:22.716 Df WindowServer[226:2f06] [com.apple.xpc:connection] [0x7f983790c430] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-14 05:01:28.907 Df WindowServer[226:24d8] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:28.986 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:01:30.748 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <31> acq:0x600002a5d980 count:1
+2026-12-14 05:01:30.748 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a5d980 count:1
+2026-12-14 05:01:30.749 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:32.227 E  WindowServer[226:27fb] [com.apple.BaseBoard:Common] Unable to obtain a task name port right for pid 1089: (os/kern) failure (0x5)
+2026-12-14 05:01:32.227 Df WindowServer[226:27fb] [com.apple.BoardServices:XPCErrors] [S:1b] Alloc <private>
+2026-12-14 05:01:34.056 E  WindowServer[226:2801] [com.apple.BaseBoard:Common] Unable to obtain a task name port right for pid 549: (os/kern) failure (0x5)
+2026-12-14 05:01:34.056 Df WindowServer[226:2801] [com.apple.BoardServices:XPCErrors] [S:1c] Alloc <private>
+2026-12-14 05:01:34.129 Df WindowServer[226:27f9] [com.apple.BoardServices:XPCErrors] [S:1d] Alloc <private>
+2026-12-14 05:01:34.135 Df WindowServer[226:27f9] [com.apple.BoardServices:XPCErrors] [S:1e] Alloc <private>
+2026-12-14 05:01:36.381 Df WindowServer[226:27fb] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:36.474 Df WindowServer[226:2806] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:37.783 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:key thief updated 35683 0x0-0x3d03d (ËÅöÁÑ¶) <32> acq:0x600002a633a0 count:1
+2026-12-14 05:01:37.783 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a633a0 count:1
+2026-12-14 05:01:37.784 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:37.957 Df WindowServer[226:27ff] [com.apple.BoardServices:XPCErrors] [S:1f] Alloc <private>
+2026-12-14 05:01:37.959 Df WindowServer[226:27ff] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:38.932 Df WindowServer[226:2fb9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:38.937 Df WindowServer[226:2f06] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:39.035 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:01:39.612 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:key thief updated 0 <33> acq:0x600002a5df80 count:1
+2026-12-14 05:01:39.612 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a5df80 count:1
+2026-12-14 05:01:39.612 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:42.143 Df WindowServer[226:3e1] [com.apple.SkyLight:EventDelivery] failed to get connectionID for pid 404
+2026-12-14 05:01:42.147 Df WindowServer[226:24d8] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:42.207 Df WindowServer[226:2de4] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:42.575 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:key thief updated 35683 0x0-0x3d03d (ËÅöÁÑ¶) <34> acq:0x600002a2e4c0 count:1
+2026-12-14 05:01:42.575 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a2e4c0 count:1
+2026-12-14 05:01:42.575 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:42.655 Df WindowServer[226:2807] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:44.142 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:key thief updated 0 <35> acq:0x600002a77280 count:1
+2026-12-14 05:01:44.142 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a77280 count:1
+2026-12-14 05:01:44.142 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:48.127 Df WindowServer[226:24d8] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:49.309 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <36> acq:0x600002a71260 count:1
+2026-12-14 05:01:49.309 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a71260 count:1
+2026-12-14 05:01:49.310 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:49.311 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:01:49.412 Df WindowServer[226:30e3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:49.412 Df WindowServer[226:30e3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:01:53.795 Df WindowServer[226:2fed] [com.apple.xpc:connection] [0x7f9832820a30] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-14 05:01:59.404 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:02:05.143 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <37> acq:0x600002a52100 count:1
+2026-12-14 05:02:05.143 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a52100 count:1
+2026-12-14 05:02:05.143 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:05.183 Df WindowServer[226:24d8] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:05.183 Df WindowServer[226:24d8] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:12.345 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:02:14.353 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <38> acq:0x600002a10560 count:1
+2026-12-14 05:02:14.353 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a10560 count:1
+2026-12-14 05:02:14.353 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:14.449 Df WindowServer[226:2fb9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:14.449 Df WindowServer[226:2fb9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:17.523 Df WindowServer[226:2de6] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:20.655 Df WindowServer[226:27ff] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:20.698 Df WindowServer[226:2de7] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:24.875 Df WindowServer[226:2de4] [com.apple.xpc:connection] [0x7f9835a10710] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-14 05:02:25.254 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:02:26.308 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <39> acq:0x600002a71ac0 count:1
+2026-12-14 05:02:26.308 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a71ac0 count:1
+2026-12-14 05:02:26.308 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:26.422 Df WindowServer[226:2fb9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:26.423 Df WindowServer[226:2fb9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:30.283 Df WindowServer[226:3160] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:33.424 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <40> acq:0x600002a246a0 count:1
+2026-12-14 05:02:33.424 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a246a0 count:1
+2026-12-14 05:02:33.424 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:33.529 Df WindowServer[226:30e3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:33.529 Df WindowServer[226:30e3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:33.790 Df WindowServer[226:3160] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:37.142 Df WindowServer[226:27f9] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:37.171 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:02:37.186 Df WindowServer[226:3579] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:37.186 Df WindowServer[226:3579] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:37.237 Df WindowServer[226:2f06] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:37.237 Df WindowServer[226:2f06] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:38.131 Df WindowServer[226:2de3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:40.220 Df WindowServer[226:299c] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:40.230 Df WindowServer[226:2806] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:40.230 Df WindowServer[226:2806] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:42.783 Df WindowServer[226:27fb] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:44.293 Df WindowServer[226:2fed] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:44.302 Df WindowServer[226:2fed] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:44.302 Df WindowServer[226:2fed] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:45.084 Df WindowServer[226:2de3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:45.084 Df WindowServer[226:2de3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:46.306 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <41> acq:0x600002a5d5c0 count:1
+2026-12-14 05:02:46.306 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a5d5c0 count:1
+2026-12-14 05:02:46.307 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:46.352 Df WindowServer[226:3160] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:46.352 Df WindowServer[226:3160] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:47.103 Df WindowServer[226:30e3] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:50.523 Df WindowServer[226:378a] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:50.530 Df WindowServer[226:378a] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:50.530 Df WindowServer[226:378a] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:02:50.564 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:02:55.960 Df WindowServer[226:2de4] [com.apple.xpc:connection] [0x7f9837809c20] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-14 05:03:16.218 Df WindowServer[226:3e1] [com.apple.SkyLight:default] pid 467 failed to act on a ping it dequeued before timing out.
+2026-12-14 05:03:18.763 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) acquire for reason:updated frontmost process <42> acq:0x600002a10520 count:1
+2026-12-14 05:03:18.763 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] <BSCompoundAssertion:0x600003f146c0> (com.apple.backboard.hid.delivery.localDelivery.preventFlushing) invalidate acq:0x600002a10520 count:1
+2026-12-14 05:03:18.763 Df WindowServer[226:3e1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:03:19.499 E  WindowServer[226:3aa8] [com.apple.BaseBoard:Common] Unable to obtain a task name port right for pid 1192: (os/kern) failure (0x5)
+2026-12-14 05:03:19.499 Df WindowServer[226:3aa8] [com.apple.BoardServices:XPCErrors] [S:20] Alloc <private>
+2026-12-14 05:03:22.063 Df WindowServer[226:3ad1] [com.apple.BoardServices:XPCErrors] [S:21] Alloc <private>
+2026-12-14 05:03:22.065 Df WindowServer[226:3ad1] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+2026-12-14 05:03:22.065 Df WindowServer[226:3aaa] [com.apple.BackBoard:EventDelivery] chain did update (setDeferringRules) <keyboardFocus; display: null> containsEndOfChain: YES; [
+(end of WindowServer/loginwindow harvest)
+
+===== DiagnosticReports (newest 15) =====
+total 4480
+-rw-rw----@ 1 root  _analyticsusers  951106 Dec 14 04:49 shutdown_stall_2026-12-14-044907_REDACTED.shutdownStall
+-rw-rw----@ 1 root  _analyticsusers  996726 Dec 13 06:20 shutdown_stall_2026-12-13-062040_REDACTED.shutdownStall
+-rw-rw----@ 1 root  _analyticsusers  272256 Dec 13 05:53 WindowServer_2026-12-13-055313_Mac-Pro.cpu_resource.diag
+-rw-rw----@ 1 root  _analyticsusers   63724 Dec 13 05:52 com.apple.StreamingUnzipService.privileged_2026-12-13-055236_Mac-Pro.diag
+drwxrwx---  2 root  _analyticsusers      64 Dec 13 05:50 DiagnosticLogs
+
+===== Full 71-file manifest verification (shasum) =====
+Manifest result: 48 OK, 23 FAILED (data=/System/Volumes/Data)
+--- lines that are not OK:
+Library/Extensions/NVAccel.kext/Contents/MacOS/NVAccel: FAILED
+shasum: Library/NullMoth/boost/nvmtl-boost: No such file or directory
+Library/NullMoth/boost/nvmtl-boost: FAILED open or read
+shasum: Library/NullMoth/kexts/15/NVAccel.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/15/NVAccel.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/15/NVAccel.kext/Contents/MacOS/NVAccel: Permission denied
+Library/NullMoth/kexts/15/NVAccel.kext/Contents/MacOS/NVAccel: FAILED open or read
+shasum: Library/NullMoth/kexts/26/NVAccel.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/26/NVAccel.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/26/NVAccel.kext/Contents/MacOS/NVAccel: Permission denied
+Library/NullMoth/kexts/26/NVAccel.kext/Contents/MacOS/NVAccel: FAILED open or read
+shasum: Library/NullMoth/kexts/NMGopFB.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/NMGopFB.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/NMGopFB.kext/Contents/MacOS/NMGopFB: Permission denied
+Library/NullMoth/kexts/NMGopFB.kext/Contents/MacOS/NMGopFB: FAILED open or read
+shasum: Library/NullMoth/kexts/NMHDA.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/NMHDA.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/NMHDA.kext/Contents/MacOS/NMHDA: Permission denied
+Library/NullMoth/kexts/NMHDA.kext/Contents/MacOS/NMHDA: FAILED open or read
+shasum: Library/NullMoth/kexts/NMIntelFB.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/NMIntelFB.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/NMIntelFB.kext/Contents/MacOS/NMIntelFB: Permission denied
+Library/NullMoth/kexts/NMIntelFB.kext/Contents/MacOS/NMIntelFB: FAILED open or read
+shasum: Library/NullMoth/kexts/NMKbdBacklight.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/NMKbdBacklight.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/NMKbdBacklight.kext/Contents/MacOS/NMKbdBacklight: Permission denied
+Library/NullMoth/kexts/NMKbdBacklight.kext/Contents/MacOS/NMKbdBacklight: FAILED open or read
+shasum: Library/NullMoth/kexts/NMSMN.kext/Contents/Info.plist: Permission denied
+Library/NullMoth/kexts/NMSMN.kext/Contents/Info.plist: FAILED open or read
+shasum: Library/NullMoth/kexts/NMSMN.kext/Contents/MacOS/NMSMN: Permission denied
+Library/NullMoth/kexts/NMSMN.kext/Contents/MacOS/NMSMN: FAILED open or read
+shasum: Library/NullMoth/ryzenadj/ryzenadj: No such file or directory
+Library/NullMoth/ryzenadj/ryzenadj: FAILED open or read
+shasum: Library/NullMoth/vulkan/LICENSE.txt: No such file or directory
+Library/NullMoth/vulkan/LICENSE.txt: FAILED open or read
+shasum: Library/NullMoth/vulkan/libvulkan.1.dylib: No such file or directory
+Library/NullMoth/vulkan/libvulkan.1.dylib: FAILED open or read
+shasum: Library/NullMoth/vulkan/vulkan-for-apps.sh: No such file or directory
+Library/NullMoth/vulkan/vulkan-for-apps.sh: FAILED open or read
+shasum: Library/NullMoth/kexts/NMTrust.kext/Contents/Info.plist: Permission denied
+
+===== done =====
+Shut down to Windows from the Apple menu. Do not change settings in safe mode.

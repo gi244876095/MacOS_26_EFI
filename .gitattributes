@@ -1,0 +1,3 @@
+# Byte-faithful archival: never convert line endings.
+# (config.plist hashes in hackintosh.md assume exact bytes.)
+* -text

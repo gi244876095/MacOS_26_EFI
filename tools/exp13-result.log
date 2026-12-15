@@ -1,0 +1,317 @@
+EXP-13 BAR1 placement harvest (previous normal boots, last 1 day)
+Run at: Mon Dec 14 05:23:38 PST 2026
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+
+===== kernel bar1 / aperture / takeover lines =====
+(scanning; a few minutes is normal)
+2026-12-13 08:34:44.367 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:44.367 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:46.784 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:46.784 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:48.952 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:48.952 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:51.123 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:51.123 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:53.301 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:53.301 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:55.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:55.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:57.884 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:34:57.884 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:00.055 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (37224448 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:00.055 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (37224448 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:01.143 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:01.143 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:02.867 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:02.867 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:05.034 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:05.034 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:07.201 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:07.201 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:09.384 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:09.384 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:11.784 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14592) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:11.784 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14592) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:13.952 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14848) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:13.952 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14848) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:16.119 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15104) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:16.119 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15104) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:18.285 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15360) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:18.285 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15360) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:20.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15616) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:20.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15616) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:22.867 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15872) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:22.867 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#15872) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:25.051 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16128) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:25.051 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16128) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:27.219 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16384) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:27.219 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16384) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:29.386 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16640) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:29.386 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16640) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:31.800 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16896) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:31.800 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#16896) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:33.966 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17152) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:33.966 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17152) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:36.167 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17408) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:36.167 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17408) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:38.352 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17664) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:38.352 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17664) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:40.752 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17920) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:40.752 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#17920) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:42.936 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18176) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:42.936 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18176) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:45.117 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18432) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:45.117 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18432) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:47.283 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18688) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:47.283 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18688) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:49.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18944) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:49.467 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#18944) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:51.869 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19200) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:51.869 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19200) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:54.036 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19456) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:54.036 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19456) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:56.202 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19712) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:56.202 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19712) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:58.384 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19968) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:35:58.384 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#19968) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:00.323 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20224) — BAR1 budget spent (39321600 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:00.323 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20224) — BAR1 budget spent (39321600 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:01.438 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20480) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:01.438 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20480) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:03.251 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20736) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:03.251 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20736) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:05.417 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20992) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:05.417 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#20992) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:07.834 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21248) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:07.834 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21248) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:10.002 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21504) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:10.002 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21504) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:12.169 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21760) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:12.169 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#21760) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:14.348 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22016) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:14.348 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22016) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:16.751 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22272) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:16.751 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22272) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:18.918 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22528) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:18.918 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22528) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:21.101 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22784) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:21.101 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#22784) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:23.284 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23040) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:23.284 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23040) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:25.457 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23296) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:25.457 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23296) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:27.853 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23552) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:27.853 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23552) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:30.019 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23808) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:30.019 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#23808) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:32.185 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24064) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:32.185 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24064) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:34.368 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24320) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:34.368 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24320) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:36.768 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24576) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:36.768 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24576) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:38.951 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24832) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:38.951 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#24832) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:41.102 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25088) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:41.102 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25088) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:43.269 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25344) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:43.269 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25344) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:45.451 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25600) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:45.451 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25600) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:47.850 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25856) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:47.850 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#25856) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:50.017 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26112) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:50.017 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26112) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:52.184 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26368) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:52.184 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26368) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:54.367 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26624) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:54.367 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26624) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:56.769 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26880) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:56.769 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#26880) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:58.935 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27136) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:36:58.935 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27136) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:00.574 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27392) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:00.574 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27392) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:01.620 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27648) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:01.620 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27648) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:03.466 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27904) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:03.466 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#27904) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:05.884 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28160) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:05.884 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28160) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:08.052 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28416) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:08.052 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28416) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:10.219 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28672) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:10.219 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28672) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:12.385 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28928) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:12.385 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#28928) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:14.801 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29184) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:14.801 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29184) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:16.967 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29440) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:16.967 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29440) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:19.133 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29696) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:19.133 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29696) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:21.317 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29952) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:21.317 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#29952) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:23.486 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30208) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:23.486 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30208) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:25.890 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30464) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:25.890 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30464) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:28.067 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30720) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-13 08:37:28.067 Df kernel[0:3cb] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#30720) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:31.001 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.032 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:36.495 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.495 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.497 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.499 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.499 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:36.522 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8) — BAR1 budget spent (33554432 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:40.834 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#256) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:40.834 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#256) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:44.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#512) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:44.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#512) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:46.180 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#768) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:46.180 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#768) — BAR1 budget spent (35651584 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:48.330 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1024) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:48.330 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1024) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:50.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1280) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:50.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1280) — BAR1 budget spent (35127296 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:52.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1536) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:52.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1536) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:54.949 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1792) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:54.949 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#1792) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:57.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2048) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:57.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2048) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:59.230 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2304) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:52:59.230 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2304) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:00.665 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2560) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:00.665 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2560) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:01.979 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2816) — BAR1 budget spent (36700160 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:01.979 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#2816) — BAR1 budget spent (36700160 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:04.116 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3072) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:04.116 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3072) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:06.263 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3328) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:06.264 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3328) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:08.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3584) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:08.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3584) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:10.531 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3840) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:10.531 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#3840) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:12.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4096) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:12.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4096) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:15.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4352) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:15.030 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4352) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:17.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4608) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:17.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4608) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:19.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4864) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:19.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#4864) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:21.448 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5120) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:21.448 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5120) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:23.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5376) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:23.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5376) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:25.947 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5632) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:25.947 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5632) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:28.096 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5888) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:28.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#5888) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:30.246 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6144) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:30.246 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6144) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:32.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6400) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:32.399 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6400) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:34.532 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6656) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:34.532 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6656) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:36.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6912) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:36.897 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#6912) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:39.036 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7168) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:39.036 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7168) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:41.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7424) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:41.181 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7424) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:43.314 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7680) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:43.314 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7680) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:45.466 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7936) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:45.466 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#7936) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:47.598 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8192) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:47.598 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8192) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:49.963 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8448) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:49.963 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8448) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:52.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8704) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:52.097 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8704) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:54.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8960) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:54.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#8960) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:56.381 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9216) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:56.381 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9216) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:58.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9472) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:53:58.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9472) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:00.385 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9728) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:00.385 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9728) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:01.583 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9984) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:01.583 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#9984) — BAR1 budget spent (40370176 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:03.413 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10240) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:03.413 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10240) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:05.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10496) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:05.564 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10496) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:07.915 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10752) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:07.915 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#10752) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:10.049 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11008) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:10.049 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11008) — BAR1 budget spent (36175872 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:12.182 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:12.182 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11264) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:14.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:14.315 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11520) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:16.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:16.464 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#11776) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:18.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:18.597 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12032) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:20.964 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:20.964 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12288) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:23.114 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:23.114 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12544) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:25.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:25.247 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#12800) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:27.382 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:27.382 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13056) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:29.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:29.515 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13312) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:31.866 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:31.866 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13568) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:34.014 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:34.014 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#13824) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:36.146 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:36.146 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14080) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:38.297 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+2026-12-14 02:54:38.297 Df kernel[0:3c2] (NVRMFB) NVRM-fb: nvAllocVram(8388608): REFUSED (#14336) — BAR1 budget spent (34603008 of 40828928 bytes). This is the resizable-BAR ceiling, not a VRAM shortage.
+(end bar1 harvest)
+
+===== NVRMFB allocation-refusal summary (counts) =====
+Got it from the same store; counts only, no flood:
+916
+(^ total REFUSED lines in last 1 day)
+
+===== done =====
+Shut down to Windows from the Apple menu.

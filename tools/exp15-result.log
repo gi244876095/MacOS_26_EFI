@@ -1,0 +1,94 @@
+EXP-15 BAR1 placement harvest (REFUSED lines filtered out)
+Run at: Mon Dec 14 05:50:50 PST 2026
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+
+Current boot-args (proves this harvest runs in safe mode):
+boot-args	-v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -x
+
+===== kernel bar1 placement / aperture lines, REFUSED filtered =====
+(scanning last 1 day; can take a few minutes)
+Timestamp               Ty Process[PID:TID]
+2026-12-13 08:04:03.554 Df kernel[0:b90] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:04:03.554 Df kernel[0:b90] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:04:04.004 Df kernel[0:b90] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:04:13.561 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-13 08:04:13.561 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-13 08:24:58.618 Df kernel[0:b78] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:24:58.618 Df kernel[0:b78] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:24:59.090 Df kernel[0:b78] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:25:04.777 Df kernel[0:3c8] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-13 08:25:04.777 Df kernel[0:3c8] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-13 08:32:59.404 Df kernel[0:bc3] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:32:59.404 Df kernel[0:bc3] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:32:59.891 Df kernel[0:bc3] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-13 08:33:05.250 Df kernel[0:3cb] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-13 08:33:05.250 Df kernel[0:3cb] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:31.001 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.032 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 02:52:31.504 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:31.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 02:52:36.473 Df kernel[0:3c2] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 05:35:36.687 Df kernel[0:858] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -nvrmsmallbar
+2026-12-14 05:35:36.687 Df kernel[0:856] Boot args: -v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4 nvfbheads=4 -nvkmsnosmooth -nvrmsmallbar
+2026-12-14 05:37:21.994 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.034 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: verifyAperture(kernelPhys) 0x40a00000: +0x1000=c0de1111 +0x2000=c0de2222  *** MATCH ***
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: VIDMEM ACCEPTED -- aperture 0x40a00000
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: BAR1: pa 0x40000000 len 67108864
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 05:37:22.506 Df kernel[0:b8d] (NVRMFB) NVRM-fb: boot screen: NVRM's copy is one flat value 0x00000000 (unreadable aperture) - not painted, black takeover
+2026-12-14 05:37:22.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.511 Df kernel[0:b95] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.511 Df kernel[0:b94] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:22.511 Df kernel[0:b93] (NVRMFB) NVRM-fb: BAR1 metadata: 64 MB at 0x40000000; normal surface budget 48 MB
+2026-12-14 05:37:31.328 Df kernel[0:3cc] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+2026-12-14 05:37:31.328 Df kernel[0:3cc] (NVRMFB) NVRM-fb: BAR1 full: 7 grants (58720256 bytes) vs 4 releases (33554432 bytes); live 25165824, console parks 8388608 bytes in 1 slots, display 9502720, budget 40828928, BAR1 67108864
+(end of placement harvest)
+
+===== counts (for scale) =====
+-n nvAllocVram REFUSED lines in last 1d (default level): 
+1190
+
+===== done =====
+Shut down to Windows from the Apple menu.

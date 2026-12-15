@@ -1,0 +1,24 @@
+EXP-09b firmware hash check (read-only)
+Run at: Mon Dec 14 12:34:08 UTC 2026
+Data volume: /Volumes/MacOS - 数据
+Tools probe:
+  shasum=-
+  openssl=-
+  python3=-
+  perl=/usr/bin/perl
+  md5=/sbin/md5
+  md5sum=/sbin/md5sum
+  cksum=/usr/bin/cksum
+perl Digest::SHA probe: Can't locate Digest/SHA.pm in @INC (you may need to install the Digest::SHA module) (@INC contains:
+Firmware dir: /Volumes/MacOS - 数据/Library/NullMoth/nvfw/nvidia/620.70.06
+Verifying with: tool=md5 mode=md5
+
+OK       gsp_tu10x.bin
+OK       ucodes_tu10x.bin
+OK       gsp_ga10x.bin
+OK       ucodes_ga10x.bin
+
+Firmware result: 4 / 4 match the pins (mode=md5)
+(full manifest check skipped: needs shasum or python3)
+
+Done. Nothing on the macOS volume was changed.
