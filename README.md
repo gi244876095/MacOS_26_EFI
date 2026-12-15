@@ -1,0 +1,161 @@
+# MacOS 26 EFI — B760M AORUS ELITE AX + i5-13600K + RTX 2070（NullMoth 驱动）
+
+> 一台物理双系统 Hackintosh 的完整 EFI 工作区：macOS 26.7.3（Tahoe，25G342）+ Windows，
+> 独显 NVIDIA RTX 2070（TU106）通过 NullMoth 3.4.1 驱动实现硬件加速，
+> 蓝牙与 WiFi（AX211）已验证可用。图形线尚有已知问题（Dock 条花屏、显存预算约 2 分钟打满），见下文「已知问题」。
+>
+> 本仓库是个人排错存档：**`hackintosh.md` 是权威台账**（每次实验的配置哈希、唯一变量、日志证据、回滚方法都在里面），这份 README 只是面向读者的导览与配置速览。动手前请先读台账第 0、5、6、7 节。
+
+## 目录
+
+- [硬件配置](#硬件配置)
+- [软件栈](#软件栈)
+- [当前配置速览（EXP-19 + HW-01 + HW-02）](#当前配置速览exp-19--hw-01--hw-02)
+- [功能状态](#功能状态)
+- [从零复现要点](#从零复现要点)
+- [关键排错历程](#关键排错历程)
+- [仓库结构](#仓库结构)
+- [已知问题与注意事项](#已知问题与注意事项)
+- [来源与许可](#来源与许可)
+
+---
+
+## 硬件配置
+
+| 部件 | 型号 / ID | 备注 |
+|---|---|---|
+| CPU | Intel Core i5-13600K（Raptor Lake-S，14 核 20 线程） | `ProvideCurrentCpuInfo=true`；大小核补丁最终全部关闭（见台账） |
+| 主板 | GIGABYTE B760M AORUS ELITE AX（B760，BIOS F4a） | 与同款板公开 EFI 对照时**只借鉴蓝牙/无线驱动选型**，不整包抄 |
+| 独显 | NVIDIA GeForce RTX 2070（TU106，PCI `10DE:1F02`，8GB） | **全机唯一显示输出**；无 Resizable BAR 能力（无 BIOS 选项） |
+| 核显 | Intel UHD 770（`8086:A780`） | BIOS 关闭、boot-args `-wegnoigpu` 屏蔽；SMBIOS 用无核显的 MacPro7,1 |
+| 显示器 | 单显示器 1920×1080@60（2260W） | macOS 下由 RTX 2070 经 NullMoth 接管 |
+| 有线网卡 | Realtek RTL8125 2.5GbE（`10EC:8125`，PC00.RP03） | RTL812xLucy，`en0` 正常 |
+| 无线网卡 | Intel Wi-Fi 6E AX211（CNVi，`8086:7A70`） | ForbiddenItlwm 路线，WiFi/AirDrop 已验证 |
+| 蓝牙 | AX211 Bluetooth（USB `8087:0033`，地址尾号 …:61，完整值已脱敏） | IntelBluetoothFirmware 2.5.3 + IntelBTPatcher 2.5.3 + BlueToolFixup 2.7.6 热修复 |
+| 声卡 | Realtek ALC897（`10EC:0897`，PCH HD Audio `8086:7A50`） | NullMoth `NMXAudio`（非 AppleALC），前后模拟口与蓝牙耳机 HFP 均正常 |
+| 存储 | NVMe SSD（SM2267XT）+ SATA 硬盘；U 盘 1401（Kingston 124GB FAT32）为安装/救援盘 | macOS APFS 与 Windows 双系统；新 disk 400GB 数据卷（E:） |
+| USB | B760 PCH USB + ITE 控制器 | 当前用 UTBDefault 通用映射；定制 UTBMap 与睡眠为 HW-03 待办 |
+
+### BIOS 设置（实测基线）
+
+```
+Above 4G Decoding      = Enabled
+CSM                    = Disabled
+Secure Boot            = Disabled
+Initial Display Output = PCIe 1 Slot
+Internal Graphics      = Disabled
+Re-Size BAR            = Disabled / 无此项（RTX 2070 不支持，属正常）
+```
+
+## 软件栈
+
+| 组件 | 版本/说明 |
+|---|---|
+| macOS | 26.7.3（Build 25G342，Tahoe）+ Windows 双系统 |
+| Bootloader | OpenCore（1401 工具内置版本），SMBIOS = `MacPro7,1` |
+| 显卡驱动 | **NullMoth 3.4.1**（1401 构建）：以 NVIDIA Linux 620.70.06 开源内核模块为基础移植到 XNU，GSP 固件 `gsp_tu10x.bin`/`gsp_ga10x.bin` 等四个文件，驱动 kext 装在系统 `/Library/Extensions` 并打进 AuxiliaryKernelExtensions.kc（不在 OC 的 Kexts 里） |
+| SIP | 自定义 `csr-active-config = 0x0A43`（NullMoth 安装脚本要求） |
+| 必需 boot-args（NullMoth `install.sh` 明示，缺一不可） | `nvfb=1 nvaccel=1 amfi_get_out_of_my_way=0x1 amfi=0x80`，外加 `gfxrst=4`（撕裂修复） |
+
+## 当前配置速览（EXP-19 + HW-01 + HW-02）
+
+本地 config 为 64639 字节 / SHA256 `4A811BFA…15F5CBA7E`。**真实 config 不公开**（含本机 SMBIOS），仓库里只有脱敏模板 `OC/config.plist.template`（四码已置 REDACTED/零值，不可直接启动），复现时须按下面「从零复现要点」生成自己的 SMBIOS 后再改名启用。
+
+当前 boot-args：
+
+```
+-v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1
+ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4
+nvfbheads=4 -btlfxallowanyaddr -btleadv
+```
+
+关键项：
+
+| 项 | 当前值 | 说明 |
+|---|---|---|
+| `UEFI → Output → Resolution` | `1920x1080` | EXP-19 直开 1920；**禁止在系统内低→高切换分辨率**（会花到不可用，须强制重启） |
+| `Booter → Quirks → ResizeAppleGpuBars` | `-1` | **本机最关键的修复项**，见下文 EXP-17 |
+| `UEFI → Quirks → ResizeGpuBars` | `-1` | 保持默认 |
+| `UEFI → Quirks → ReconnectGraphicsOnConnect` | `false` | **永远不要打开**（实测制造 GOP 模式数量崩溃） |
+| SIP / SecureBootModel | `0x0A43` / `Disabled` | 配合 NullMoth 与自签 kext |
+
+启用的 kext（OC 侧，加载顺序不可乱改）：
+
+| Kext | 作用 |
+|---|---|
+| Lilu 1.7.3 | 补丁引擎（必须第一个） |
+| AMFIPass 1.4.1 | 与两个 AMFI boot-arg 配套（不是二选一，实测删参数即坏） |
+| VirtualSMC 1.3.9 + SMCProcessor + SMCSuperIO | SMC 仿真与传感器 |
+| NVMeFix 1.1.4 | NVMe 电源状态（双系统共用同一盘时保持开启） |
+| RestrictEvents 1.1.7 | 屏蔽升级提示等 |
+| RTL812xLucy 1.1.1 | 2.5GbE 有线网卡（en0） |
+| USBToolBox 1.2.0 + UTBDefault | 通用 USB 映射（HW-03 再做定制 UTBMap） |
+| IntelBluetoothFirmware 2.5.3 | AX211 蓝牙固件加载 |
+| IntelBTPatcher 2.5.3 | 蓝牙补丁——注意 HW-02 后被禁用（见下） |
+| BlueToolFixup 2.7.6（热修复版） | Tahoe 蓝牙修复，配 `-btlfxallowanyaddr` |
+| BTLEAdvFixup 0.9.13 | 接管 IntelBTPatcher 的同函数钩子，配 `-btleadv`；双开会 panic，二者只能留一 |
+| ForbiddenItlwm 0.7.0-beta | AX211 无线 + AWDL（AirDrop），Tahoe 专用构建，取代旧 itlwm 条目 |
+
+保持禁用的：WhateverGreen（与 NullMoth 路线不合，EXP-07 已洗清其嫌疑）、CpuTopologyRebuild 与 HT 补丁（EXP-04 已洗清）、WhateverXe（核显注入残留）、NMHDA（旧声卡驱动，内核范围不含 25）、旧 itlwm（被 ForbiddenItlwm 条目替换，文件夹未删）。
+
+## 功能状态
+
+| 功能 | 状态 | 说明 |
+|---|---|---|
+| 安装与启动 | ✅ | 恢复安装、OC 引导、双系统切换均验证过 |
+| 登录 / 桌面 | ✅（EXP-16 起） | 1920 直开后主画面干净 |
+| 图形加速 | 🟡 | NullMoth 硬件加速在跑；**Dock 条确定性花屏**（跟随 Dock、重建不变）、运行约 2 分钟后 BAR1 预算打满并持续拒绝分配、硬件 vblank 不锁存（拖窗/视频有抖动感） |
+| 蓝牙 | ✅（HW-01） | 可开关、可配对；EDIFIER 耳机默认输入输出 + HFP 麦克风正常 |
+| WiFi / AirDrop | ✅（HW-02） | en1 可连可重连、隔空投送与接力可用；ForbiddenItlwm 为 beta 驱动 |
+| 有线网络 | ✅ | en0 正常 |
+| 音频 | ✅ | ALC897 模拟口 + 蓝牙耳机均正常（NullMoth NMXAudio） |
+| 双系统时钟 | 🟡 | Windows 侧已修（`RealTimeIsUniversal=1` + W32Time 自动对时）；macOS 侧待来回切换验证 |
+| 睡眠/唤醒 | ❓ 未验证 | 排在最后；同款板案例作者注记睡眠只能唤醒一次 |
+| USB 端口映射 | 🟡 | 通用映射可用（已插设备可枚举）；定制 UTBMap、睡眠为 HW-03 待办 |
+| 系统更新 | ⚠️ 需谨慎 | 更新前须先以无 `-btleadv`（或禁用 BTLEAdvFixup）启动一次，并核对新 build 是否在支持列表；BlueToolFixup 与增量 OTA 有已知冲突，优先用完整安装包更新 |
+
+## 从零复现要点
+
+1. **BIOS**：按上表设置；显示输出走独显第一槽。
+2. **生成 SMBIOS**：SMBIOS 选 `MacPro7,1`，用 1401 app / GenSMBIOS 生成本机四码，填进由 `OC/config.plist.template` 复制出的 `OC/config.plist`。**不要**把模板直接改名当成品（四码是 REDACTED），也不要把自己生成的真实 SMBIOS 推到任何公开仓库。
+3. **校验**：`plutil -lint OC/config.plist`（macOS）/ `ocvalidate`，改完先在 U 盘验证能进系统，再按台账 0.4 同步到硬盘 ESP（只增 `OC`、替换 `BOOT\BOOTx64.efi`，**绝不覆盖 `Microsoft`** 目录）。
+4. **装系统阶段**：先用 VESA 基线进恢复与安装（boot-args 含 `nv_disable=1`，见台账第 3 节安装阶段基线）；装好后按 NullMoth 的 `install.sh` 要求改 SIP 与 boot-args（删 `nv_disable=1`），其间每改 NVRAM 键值只 Reset NVRAM 一次，之后以 OC 日志 `#[EB|MBA:NV]` 行核对参数真的生效。
+5. **双系统时钟**：Windows 管理员 PowerShell 执行 `reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f` 并让 W32Time 自动对时，避免 macOS/Windows 互改 RTC 差 8 小时（细节见台账节点 16）。
+
+## 关键排错历程（浓缩版，完整证据见 `hackintosh.md` 第 7 节台账）
+
+1. **撕裂定格（EXP-03→06）**：删掉残留的 `nv_disable=1` 后独显接管但撕裂；补齐 NullMoth 明示参数组 `nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4` 并恢复 `amfi_get_out_of_my_way=0x1` 后撕裂消除——`gfxrst=4` 绕过了显示打开时的 panic。
+2. **卡 Logo（EXP-06b→09）**：撕裂没了但停在 Logo。用恢复终端只读核查（脚本见 `tools/exp09-audit.sh`、结果 `tools/exp09b-result.log`）：固件/kext/KC/权限全对、无 panic、无 WindowServer 崩溃报告，bootguard 的“桌面已起来”只是进程存活 45 秒而非肉眼验收。安全模式能正常登录（EXP-10），证明基座清白、故障在呈现层。
+3. **BAR1 预算耗尽（EXP-11）**：安全模式翻统一日志（`tools/exp11-safemode-harvest.sh`）发现：模式设置成功，但随后 8MiB 显存分配被 `BAR1 budget spent` 无限拒绝（两分钟内逾万次）、硬件 vblank 被拒，画面停在开机帧缓冲。
+4. **转折点（EXP-16→17）**：降开机分辨率到 1024x768 后**首次登录成功**；OC 日志随即给出真凶——`RBAR … sizing 0 results setting from 8 to 6`：固件 BAR1 本是 256MB（档位 8），是 `ResizeAppleGpuBars=0` 把它缩到了最低档 64MB。改 `-1` 后 BAR1 恢复 256MB、预算扩至 218MB、该次启动零拒绝。这是本机最关键的一行配置差异，注脚：节点 10「0 = 缩到 256MB」的旧结论只适用于 BIOS 已开 ReBAR 的场景，本机无此选项时该 quirk 是在**主动缩小**。
+5. **收尾与洗清（EXP-18/19/14/12）**：删 `-nvkmsnosmooth` 无改善（洗清）；1920 直开后主画面干净但 Dock 仍花、预算约 2 分钟再打满；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。其后转外设：HW-01 蓝牙、HW-02 无线均验证通过。
+
+## 仓库结构
+
+```
+BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
+OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
+tools/           历次诊断脚本与结果日志（exp09–exp15）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json、ref 参考（UTBMap，仅供 HW-03 对照勿直接启用）
+hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）
+```
+
+本地磁盘另有 `archive-1401usb/` 全量存档（F: 盘 82 份 OC 日志、NullMoth 安装包与恢复镜像等），**不进本仓库**：大文件超 GitHub 单文件 100MB 上限，且日志副本含已脱敏的机器标识；版本与固件指纹都在 `tools/nullmoth-installed.sha256` 和 pkgroot 的 `SHA256SUMS`/`fw_fetch.sh` 中，可复现下载。真实 `config.plist`（含本机 SMBIOS）同样只存本地。
+
+## 已知问题与注意事项
+
+- **Dock 花屏与预算打满（图形线未完）**：1920 直开后主画面正常，仅 Dock 条确定性花屏（跟随 Dock、杀进程重建不变，判读为确定性表面布局错误）；BAR1 预算（256MB)约 2 分钟打满后分配被拒、vblank 仍不锁存。后续候选：系统内减少表面占用（如关闭透明效果/Dock 放大）单变量验证，或带全套证据向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
+- **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质，beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
+- **黑名单（实测踩过，详见台账第 4 节）**：不要开 `ReconnectGraphicsOnConnect`；不要给独显加 `-wegnoegpu`（会隐藏唯一输出）；不要套用 AMD 的 `agdpmod=pikera`；不要手动写死 `slide=`；不要整包覆盖来路不明的完整 config；不要删除任一 AMFI 参数。
+- **重置 NVRAM 的分寸**：改 boot-args 等 NVRAM 键值时 Reset 一次即可；每次开机都 Reset 会清掉 NullMoth boot guard 的计数并掩盖故障证据。
+- 本仓库仅为个人机器的排错存档，不隶属 Apple/NVIDIA/NullMoth/OpenCore 任何一方；SMBIOS 与序列号类标识一律不公开。
+
+## 来源与许可
+
+- Bootloader：[OpenCore](https://github.com/acidanthera/OpenCorePkg)（Acidanthera）
+- 独显驱动：[NullMoth](https://github.com/NullMoth) 1401 构建（NVIDIA 开源 GPU 内核模块的 macOS 移植，非官方驱动）
+- 蓝牙组合依据：OpenIntelWireless `IntelBluetoothFirmware` issue #505 实测组合与 kgp-macPro 的 Tahoe 热修复构建（BlueToolFixup 2.7.6 hotfix；非官方发布版，使用前请核对来源哈希）
+- 无线驱动：[retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)（beta，测试于 AX211 + macOS 26.7.x）
+- 同款主板参考 EFI（仅对照驱动选型，未整包采用）：[Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt](https://github.com/Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt)
+- 其余 kext 见台账与 `OC/Kexts/` 内各自的 Info.plist（Lilu 生态系，遵循各项目原许可）
+
+如需照着这台机器复现，请以 `hackintosh.md` 台账为准逐步验证，不要跳步合并变量——这份记录里的大部分弯路，都是合并变量或凭旧结论猜测造成的时间成本。

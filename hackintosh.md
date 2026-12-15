@@ -100,7 +100,7 @@ mountvol S: /d
 - ESP 可选保留（回滚链，合计约 1.3MB，空间够就留）：`OC\config.plist.bakup_*` 全部；`OC\Kexts\` 内禁用项文件夹（WhateverGreen、CpuTopologyRebuild、IntelBTPatcher、WhateverXe、XHCI-unsupported、NMHDA、itlwm 旧夹）不加载但留作回滚素材。
 **B. 不进 ESP**：`archive-1401usb\**`（约 2GB：日志/NullMoth 工具/恢复镜像，只做 E:/F: 本地存档）、`OC\Kexts\*.bak_*` 三个备份文件夹（`BlueToolFixup.kext.bak_2.7.3_exp19pre`、`IntelBTPatcher.kext.bak_2.5.0_exp19pre`、`IntelBluetoothFirmware.kext.bak_2.5.0_exp19pre`，仅 E/F 留证）、根目录 `hackintosh.md*`（文档不参与启动）、`.git\**`。
 
-**C. 推公开远端**：`hackintosh.md`、`.gitignore`、`.gitattributes`、`BOOT\`、`OC\`（ACPI/Drivers/Kexts/Resources/OpenCore.efi 与下 D 类除外项）、`tools\`（自 archive 精选的 exp 脚本与结果日志、`nullmoth-installed.sha256`、`system-profile.json`）、`OC\config.plist.template`（脱敏模板，见 D）。
+**C. 推公开远端**：`README.md`、`hackintosh.md`、`.gitignore`、`.gitattributes`、`BOOT\`、`OC\`（ACPI/Drivers/Kexts/Resources/OpenCore.efi 与下 D 类除外项）、`tools\`（自 archive 精选的 exp 脚本与结果日志、`nullmoth-installed.sha256`、`system-profile.json`）、`OC\config.plist.template`（脱敏模板，见 D）。
 **D. 禁止推公开远端（只存本地 E:/F: 磁盘）**：
 - `OC\config.plist` 及全部 `OC\config.plist.bakup_*`：含本机真实 SMBIOS（MLB/ROM/序列号/UUID），公开即泄漏；远端以 `OC\config.plist.template`（四码置 REDACTED/零值，仅结构参考、不可直接启动；克隆后须用 1401 app 生成本机 SMBIOS 再改名启用）替代；
 - `archive-1401usb\NullMoth\ref_B760M_Aorus_Elite_AX_Jonnnnnah_Sonoma\` 整夹（`config.plist.reference_only` 含他人 SMBIOS，其余为他人 EFI 的参考副本且无明确再分发许可）：只存本地磁盘、不推远端、不进 ESP；HW-03 阶段如需用，重新从其 GitHub 原仓库取或按本机实测重做映射（本地 `tools\` 下的同名副本亦已于 2026-12-15 移出追踪）。
