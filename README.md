@@ -2,7 +2,7 @@
 
 > 一台物理双系统 Hackintosh 的完整 EFI 工作区：macOS 26.7.3（Tahoe，25G342）+ Windows，
 > 独显 NVIDIA RTX 2070（TU106）通过 NullMoth 3.4.1 驱动实现硬件加速，
-> 蓝牙与 WiFi（AX211）已验证可用。图形线尚有已知问题（Dock 条花屏、显存预算约 2 分钟打满），见下文「已知问题」。
+> 蓝牙与 WiFi（AX211）已验证可用；Dock 花屏已由 GPU-3 修复，图形线剩余为 BAR1 预算饱和与 vblank 不锁存（见下文「已知问题」）。
 >
 > 本仓库是个人排错存档：**`hackintosh.md` 是权威台账**（每次实验的配置哈希、唯一变量、日志证据、回滚方法都在里面），这份 README 只是面向读者的导览与配置速览。动手前请先读台账第 0、5、6、7 节。
 
@@ -57,16 +57,16 @@ Re-Size BAR            = Disabled / 无此项（RTX 2070 不支持，属正常�
 | SIP | 自定义 `csr-active-config = 0x0A43`（NullMoth 安装脚本要求） |
 | 必需 boot-args（NullMoth `install.sh` 明示，缺一不可） | `nvfb=1 nvaccel=1 amfi_get_out_of_my_way=0x1 amfi=0x80`，外加 `gfxrst=4`（撕裂修复） |
 
-## 当前配置速览（EXP-19 + HW-01 + HW-02）
+## 当前配置速览（HW-03 + GPU-2/GPU-3 + 静默启动；ESP 变体待同步）
 
-本地 config 为 64639 字节 / SHA256 `4A811BFA…15F5CBA7E`。**真实 config 不公开**（含本机 SMBIOS），仓库里只有脱敏模板 `OC/config.plist.template`（四码已置 REDACTED/零值，不可直接启动），复现时须按下面「从零复现要点」生成自己的 SMBIOS 后再改名启用。
+本地 config 为 65098 字节 / SHA256 `CCBF5D62…3159AC`（静默启动主版：含 GPU-2 的 `nvrmsettle=10000`、GPU-3 的 IONDRVSupport 屏蔽）。**真实 config 不公开**（含本机 SMBIOS），仓库里只有脱敏模板 `OC/config.plist.template`（四码已置 REDACTED/零值，不可直接启动），复现时须按下面「从零复现要点」生成自己的 SMBIOS 后再改名启用。
 
 当前 boot-args：
 
 ```
--v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1
+debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1
 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4
-nvfbheads=4 -btlfxallowanyaddr -btleadv
+nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 ```
 
 关键项：
@@ -77,6 +77,8 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 | `Booter → Quirks → ResizeAppleGpuBars` | `-1` | **本机最关键的修复项**，见下文 EXP-17 |
 | `UEFI → Quirks → ResizeGpuBars` | `-1` | 保持默认 |
 | `UEFI → Quirks → ReconnectGraphicsOnConnect` | `false` | **永远不要打开**（实测制造 GOP 模式数量崩溃） |
+| `Kernel → Block`（IONDRVSupport Exclude） | Enabled | **GPU-3 修复项**：屏蔽苹果固件帧缓冲驱动认领显示设备（`firmware framebuffer would take display index 0 from NVRMFB`），Dock 花屏由此修复 |
+| `Misc → Debug → Target` | `65`（主版）/ `1`（ESP 变体） | 静默启动：主版不上屏但在 U 盘落盘日志；ESP 变体不上屏不落盘、仅 panic 写日志 |
 | SIP / SecureBootModel | `0x0A43` / `Disabled` | 配合 NullMoth 与自签 kext |
 
 启用的 kext（OC 侧，加载顺序不可乱改）：
@@ -104,9 +106,9 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 |---|---|---|
 | 安装与启动 | ✅ | 恢复安装、OC 引导、双系统切换均验证过 |
 | 登录 / 桌面 | ✅（EXP-16 起） | 1920 直开后主画面干净 |
-| 图形加速 | 🟡 | NullMoth 硬件加速在跑；**Dock 条确定性花屏**（跟随 Dock、重建不变）、运行约 2 分钟后 BAR1 预算打满并持续拒绝分配、硬件 vblank 不锁存（拖窗/视频有抖动感） |
+| 图形加速 | 🟡 | NullMoth 硬件加速在跑；Dock 花屏已由 GPU-3 修复、主画面与 Dock 均干净。剩余长尾：BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB，饱和后走拷贝路径、WindowServer CPU 可达约 45%，呈现正常）、硬件 vblank 不锁存（运动撕裂未正式量化） |
 | 蓝牙 | ✅（HW-01） | 可开关、可配对；EDIFIER 耳机默认输入输出 + HFP 麦克风正常 |
-| WiFi / AirDrop | ✅（HW-02） | en1 可连可重连、隔空投送与接力可用；ForbiddenItlwm 为 beta 驱动 |
+| WiFi / AirDrop | ✅（HW-02；开机竞态已绕行） | en1 可连可重连、隔空投送与接力可用；ForbiddenItlwm 为 beta 驱动。开机早期扫描竞态（列表空、需手动开关）已定性，登录延时自动 toggle 脚本已部署并验证（`tools/wifi-autofix-silent/`，用户级 LaunchAgent），日常无需手动处理 |
 | 有线网络 | ✅ | en0 正常 |
 | 音频 | ✅ | ALC897 模拟口 + 蓝牙耳机均正常（NullMoth NMXAudio） |
 | 双系统时钟 | 🟡 | Windows 侧已修（`RealTimeIsUniversal=1` + W32Time 自动对时）；macOS 侧待来回切换验证 |
@@ -120,7 +122,8 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 2. **生成 SMBIOS**：SMBIOS 选 `MacPro7,1`，用 1401 app / GenSMBIOS 生成本机四码，填进由 `OC/config.plist.template` 复制出的 `OC/config.plist`。**不要**把模板直接改名当成品（四码是 REDACTED），也不要把自己生成的真实 SMBIOS 推到任何公开仓库。
 3. **校验**：`plutil -lint OC/config.plist`（macOS）/ `ocvalidate`，改完先在 U 盘验证能进系统，再按台账 0.4 同步到硬盘 ESP（只增 `OC`、替换 `BOOT\BOOTx64.efi`，**绝不覆盖 `Microsoft`** 目录）。
 4. **装系统阶段**：先用 VESA 基线进恢复与安装（boot-args 含 `nv_disable=1`，见台账第 3 节安装阶段基线）；装好后按 NullMoth 的 `install.sh` 要求改 SIP 与 boot-args（删 `nv_disable=1`），其间每改 NVRAM 键值只 Reset NVRAM 一次，之后以 OC 日志 `#[EB|MBA:NV]` 行核对参数真的生效。
-5. **双系统时钟**：Windows 管理员 PowerShell 执行 `reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f` 并让 W32Time 自动对时，避免 macOS/Windows 互改 RTC 差 8 小时（细节见台账节点 16）。
+5. **图形与静默（推荐）**：boot-args 加 `nvrmsettle=10000`（Turing 卡固件上电等待，见 GPU-2）；`Kernel → Block` 加一条 Exclude `com.apple.iokit.IONDRVSupport`（GPU-3，Dock 花屏修复项，屏蔽后无苹果后备显示驱动，务必先备份能启动的 config）；可选静默启动：删 boot-args 的 `-v` 并将 `Misc → Debug → Target` 设为 65（主版，仍落盘日志）/ ESP 变体设 1（不落盘、仅 panic 写日志），ESP 与主版允许仅此一处差异且变体须随主版变更重新生成。
+6. **双系统时钟**：Windows 管理员 PowerShell 执行 `reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f` 并让 W32Time 自动对时，避免 macOS/Windows 互改 RTC 差 8 小时（细节见台账节点 16）。
 
 ## 关键排错历程（浓缩版，完整证据见 `hackintosh.md` 第 7 节台账）
 
@@ -128,22 +131,23 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv
 2. **卡 Logo（EXP-06b→09）**：撕裂没了但停在 Logo。用恢复终端只读核查（脚本见 `tools/exp09-audit.sh`、结果 `tools/exp09b-result.log`）：固件/kext/KC/权限全对、无 panic、无 WindowServer 崩溃报告，bootguard 的“桌面已起来”只是进程存活 45 秒而非肉眼验收。安全模式能正常登录（EXP-10），证明基座清白、故障在呈现层。
 3. **BAR1 预算耗尽（EXP-11）**：安全模式翻统一日志（`tools/exp11-safemode-harvest.sh`）发现：模式设置成功，但随后 8MiB 显存分配被 `BAR1 budget spent` 无限拒绝（两分钟内逾万次）、硬件 vblank 被拒，画面停在开机帧缓冲。
 4. **转折点（EXP-16→17）**：降开机分辨率到 1024x768 后**首次登录成功**；OC 日志随即给出真凶——`RBAR … sizing 0 results setting from 8 to 6`：固件 BAR1 本是 256MB（档位 8），是 `ResizeAppleGpuBars=0` 把它缩到了最低档 64MB。改 `-1` 后 BAR1 恢复 256MB、预算扩至 218MB、该次启动零拒绝。这是本机最关键的一行配置差异，注脚：节点 10「0 = 缩到 256MB」的旧结论只适用于 BIOS 已开 ReBAR 的场景，本机无此选项时该 quirk 是在**主动缩小**。
-5. **收尾与洗清（EXP-18/19/14/12）**：删 `-nvkmsnosmooth` 无改善（洗清）；1920 直开后主画面干净但 Dock 仍花、预算约 2 分钟再打满；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。其后转外设：HW-01 蓝牙、HW-02 无线、HW-03 USB 映射（UTBMap 修复 SS 口不枚举）均验证通过。
+5. **收尾、洗清与外设（EXP-18/19/14/12 → GPU-2/3、HW-01/02/03）**：删 `-nvkmsnosmooth` 无改善（洗清）；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。1920 直开后主画面干净但 Dock 仍花，直到 GPU-3 在 `Kernel → Block` 屏蔽 `com.apple.iokit.IONDRVSupport`（固件帧缓冲驱动与 NVRMFB 抢占设备）后 Dock 修复；GPU-2 的 `nvrmsettle=10000` 让接管等待从 85 秒倒计时变成明确 10 秒。其后转外设：HW-01 蓝牙、HW-02 无线、HW-03 USB 映射（UTBMap 修复 SS 口不枚举）均验证通过；HW-02 的开机 WiFi 扫描竞态已定性（早期扫描被拒、airportd 放弃，手动开关等于复位驱动），由登录延时自动 toggle 脚本绕行并验证，根因待上游。静默启动已部署（删 `-v`，Target 主版 65 / ESP 变体 1；U 盘仍落盘日志供排错）。
+6. **间歇启动故障（2026-12-16 定性）**：偶发一次在 `final mappings` 后 GSP 固件初始化竞态 assert（`GPPut < WATCHDOG_GPFIFO_ENTRIES`）导致无显示定格，同配置重启（slide 变化）即恢复，判为间歇竞态非回归。再遇此定格先等满 3 分钟确认无进展，首次强制重启**不要** Reset NVRAM（让 bootguard 计数；连续 2 次显示失败会自关驱动回 VESA 桌面反而能进系统采日志）；反复 Reset 会清掉计数与证据。
 
 ## 仓库结构
 
 ```
 BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
 OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
-tools/           历次诊断脚本与结果日志（exp09–exp15）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
+tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（WiFi 开机竞态自动修复脚本与 LaunchAgent plist 存档；实际部署在系统卷用户目录，仓库内为副本）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
 hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）
 ```
 
-本地磁盘另有 `archive-1401usb/` 全量存档（F: 盘 82 份 OC 日志、NullMoth 安装包与恢复镜像等），**不进本仓库**：大文件超 GitHub 单文件 100MB 上限，且日志副本含已脱敏的机器标识；版本与固件指纹都在 `tools/nullmoth-installed.sha256` 和 pkgroot 的 `SHA256SUMS`/`fw_fetch.sh` 中，可复现下载。真实 `config.plist`（含本机 SMBIOS）同样只存本地。
+本地磁盘另有 `archive-1401usb/` 全量存档（F: 盘 OC 日志、NullMoth 安装包与恢复镜像等），**不进本仓库**：大文件超 GitHub 单文件 100MB 上限，且日志副本含已脱敏的机器标识；版本与固件指纹都在 `tools/nullmoth-installed.sha256` 和 pkgroot 的 `SHA256SUMS`/`fw_fetch.sh` 中，可复现下载。真实 `config.plist`（含本机 SMBIOS）同样只存本地。
 
 ## 已知问题与注意事项
 
-- **Dock 花屏与预算打满（图形线未完）**：1920 直开后主画面正常，仅 Dock 条确定性花屏（跟随 Dock、杀进程重建不变，判读为确定性表面布局错误）；BAR1 预算（256MB)约 2 分钟打满后分配被拒、vblank 仍不锁存。后续候选：系统内减少表面占用（如关闭透明效果/Dock 放大）单变量验证，或带全套证据向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
+- **显卡长尾（Dock 已修，预算饱和仍在）**：Dock 花屏已由 GPU-3（`Kernel → Block` 屏蔽 `IONDRVSupport`）修复，1920 直开后主画面与 Dock 均干净；但 BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB），饱和后走拷贝路径、呈现正常但 WindowServer CPU 可达约 45%，硬件 vblank 仍不锁存（运动撕裂未正式量化）。另有间歇 GSP 固件初始化竞态（`final mappings` 后定格）：先等满 3 分钟，首次强制重启不要 Reset NVRAM（让 bootguard 计数，连续失败会自关驱动回 VESA 桌面）。后续以长时定向观察为主，症状复发或 CPU 居高不下再做系统内减压单变量或向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
 - **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质，beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
 - **黑名单（实测踩过，详见台账第 4 节）**：不要开 `ReconnectGraphicsOnConnect`；不要给独显加 `-wegnoegpu`（会隐藏唯一输出）；不要套用 AMD 的 `agdpmod=pikera`；不要手动写死 `slide=`；不要整包覆盖来路不明的完整 config；不要删除任一 AMFI 参数。
 - **重置 NVRAM 的分寸**：改 boot-args 等 NVRAM 键值时 Reset 一次即可；每次开机都 Reset 会清掉 NullMoth boot guard 的计数并掩盖故障证据。
