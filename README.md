@@ -10,7 +10,7 @@
 
 - [硬件配置](#硬件配置)
 - [软件栈](#软件栈)
-- [当前配置速览（EXP-19 + HW-01 + HW-02）](#当前配置速览exp-19--hw-01--hw-02)
+- [当前配置速览（HW-03 + GPU-2/GPU-3 + 跑码主版）](#当前配置速览hw-03--gpu-2gpu-3--跑码主版)
 - [功能状态](#功能状态)
 - [从零复现要点](#从零复现要点)
 - [关键排错历程](#关键排错历程)
@@ -57,14 +57,14 @@ Re-Size BAR            = Disabled / 无此项（RTX 2070 不支持，属正常�
 | SIP | 自定义 `csr-active-config = 0x0A43`（NullMoth 安装脚本要求） |
 | 必需 boot-args（NullMoth `install.sh` 明示，缺一不可） | `nvfb=1 nvaccel=1 amfi_get_out_of_my_way=0x1 amfi=0x80`，外加 `gfxrst=4`（撕裂修复） |
 
-## 当前配置速览（HW-03 + GPU-2/GPU-3 + 静默启动；ESP 变体待同步）
+## 当前配置速览（HW-03 + GPU-2/GPU-3 + 跑码主版）
 
-本地 config 为 65098 字节 / SHA256 `CCBF5D62…3159AC`（静默启动主版：含 GPU-2 的 `nvrmsettle=10000`、GPU-3 的 IONDRVSupport 屏蔽）。**真实 config 不公开**（含本机 SMBIOS），仓库里只有脱敏模板 `OC/config.plist.template`（四码已置 REDACTED/零值，不可直接启动），复现时须按下面「从零复现要点」生成自己的 SMBIOS 后再改名启用。
+本地 config 为 65101 字节 / SHA256 `04A476C2…2268533`（跑码主版：含 GPU-2 的 `nvrmsettle=10000`、GPU-3 的 IONDRVSupport 屏蔽；`-v` 跑码、`Target=67` 落盘日志）。按定版规则：**U 盘与 E: 的主 config 默认「跑码 + 写日志」**，**硬盘 ESP 的 config 为无日志变体**（同主版仅少 `-v`、`Target=1`、`AppleDebug=false` 三处，65098B / `463A39CB…`，不跑码不落盘、`ApplePanic=true` 仅 panic 留诊断文件）。**真实 config 不公开**（含本机 SMBIOS），仓库里只有脱敏模板 `OC/config.plist.template`（四码已置 REDACTED/零值，不可直接启动），复现时须按下面「从零复现要点」生成自己的 SMBIOS 后再改名启用。
 
 当前 boot-args：
 
 ```
-debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1
+-v debug=0x100 keepsyms=1 -wegnoigpu revpatch=sbvmm amfi_get_out_of_my_way=0x1
 ipc_control_port_options=0 npci=0x2000 nvfb=1 nvaccel=1 amfi=0x80 gfxrst=4
 nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 ```
@@ -78,7 +78,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 | `UEFI → Quirks → ResizeGpuBars` | `-1` | 保持默认 |
 | `UEFI → Quirks → ReconnectGraphicsOnConnect` | `false` | **永远不要打开**（实测制造 GOP 模式数量崩溃） |
 | `Kernel → Block`（IONDRVSupport Exclude） | Enabled | **GPU-3 修复项**：屏蔽苹果固件帧缓冲驱动认领显示设备（`firmware framebuffer would take display index 0 from NVRMFB`），Dock 花屏由此修复 |
-| `Misc → Debug → Target` | `65`（主版）/ `1`（ESP 变体） | 静默启动：主版不上屏但在 U 盘落盘日志；ESP 变体不上屏不落盘、仅 panic 写日志 |
+| `Misc → Debug → Target` | `67`（主版）/ `1`（ESP 变体） | 定版规则（0.2 第 7 条）：主版跑码+写日志（0x43=上屏+落盘）；ESP 无日志变体 `Target=1`（无上屏 0x02、无落盘 0x40）且 `AppleDebug=false`、boot-args 无 `-v`，仅 `ApplePanic=true` 时写 panic 文件 |
 | SIP / SecureBootModel | `0x0A43` / `Disabled` | 配合 NullMoth 与自签 kext |
 
 启用的 kext（OC 侧，加载顺序不可乱改）：
@@ -122,7 +122,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 2. **生成 SMBIOS**：SMBIOS 选 `MacPro7,1`，用 1401 app / GenSMBIOS 生成本机四码，填进由 `OC/config.plist.template` 复制出的 `OC/config.plist`。**不要**把模板直接改名当成品（四码是 REDACTED），也不要把自己生成的真实 SMBIOS 推到任何公开仓库。
 3. **校验**：`plutil -lint OC/config.plist`（macOS）/ `ocvalidate`，改完先在 U 盘验证能进系统，再按台账 0.4 同步到硬盘 ESP（只增 `OC`、替换 `BOOT\BOOTx64.efi`，**绝不覆盖 `Microsoft`** 目录）。
 4. **装系统阶段**：先用 VESA 基线进恢复与安装（boot-args 含 `nv_disable=1`，见台账第 3 节安装阶段基线）；装好后按 NullMoth 的 `install.sh` 要求改 SIP 与 boot-args（删 `nv_disable=1`），其间每改 NVRAM 键值只 Reset NVRAM 一次，之后以 OC 日志 `#[EB|MBA:NV]` 行核对参数真的生效。
-5. **图形与静默（推荐）**：boot-args 加 `nvrmsettle=10000`（Turing 卡固件上电等待，见 GPU-2）；`Kernel → Block` 加一条 Exclude `com.apple.iokit.IONDRVSupport`（GPU-3，Dock 花屏修复项，屏蔽后无苹果后备显示驱动，务必先备份能启动的 config）；可选静默启动：删 boot-args 的 `-v` 并将 `Misc → Debug → Target` 设为 65（主版，仍落盘日志）/ ESP 变体设 1（不落盘、仅 panic 写日志），ESP 与主版允许仅此一处差异且变体须随主版变更重新生成。
+5. **图形、启动外观与可选微优化**：boot-args 加 `nvrmsettle=10000`（Turing 卡固件上电等待，见 GPU-2）；`Kernel → Block` 加一条 Exclude `com.apple.iokit.IONDRVSupport`（GPU-3，Dock 花屏修复项，屏蔽后无苹果后备显示驱动，务必先备份能启动的 config）；**启动外观规则**：U 盘/E: 主版默认「跑码+写日志」（`-v`、Target=67、AppleDebug=true），ESP 版由主版生成无日志变体（去 `-v`、Target=1、AppleDebug=false，ApplePanic=true 仅 panic 留诊断），主版每次变更后变体须按同一规则重新生成。可选微优化：`NVRM_EVENT_WAIT=1` 不是 boot-arg，而是写进 `/Library/GPUBundles/nvmtl/nvrm610.conf` 的键（普通应用等 GPU 由轮询改事件等待，重启/重开应用后生效、可逆，删该行即回默认）。
 6. **双系统时钟**：Windows 管理员 PowerShell 执行 `reg add "HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f` 并让 W32Time 自动对时，避免 macOS/Windows 互改 RTC 差 8 小时（细节见台账节点 16）。
 
 ## 关键排错历程（浓缩版，完整证据见 `hackintosh.md` 第 7 节台账）
@@ -131,7 +131,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 2. **卡 Logo（EXP-06b→09）**：撕裂没了但停在 Logo。用恢复终端只读核查（脚本见 `tools/exp09-audit.sh`、结果 `tools/exp09b-result.log`）：固件/kext/KC/权限全对、无 panic、无 WindowServer 崩溃报告，bootguard 的“桌面已起来”只是进程存活 45 秒而非肉眼验收。安全模式能正常登录（EXP-10），证明基座清白、故障在呈现层。
 3. **BAR1 预算耗尽（EXP-11）**：安全模式翻统一日志（`tools/exp11-safemode-harvest.sh`）发现：模式设置成功，但随后 8MiB 显存分配被 `BAR1 budget spent` 无限拒绝（两分钟内逾万次）、硬件 vblank 被拒，画面停在开机帧缓冲。
 4. **转折点（EXP-16→17）**：降开机分辨率到 1024x768 后**首次登录成功**；OC 日志随即给出真凶——`RBAR … sizing 0 results setting from 8 to 6`：固件 BAR1 本是 256MB（档位 8），是 `ResizeAppleGpuBars=0` 把它缩到了最低档 64MB。改 `-1` 后 BAR1 恢复 256MB、预算扩至 218MB、该次启动零拒绝。这是本机最关键的一行配置差异，注脚：节点 10「0 = 缩到 256MB」的旧结论只适用于 BIOS 已开 ReBAR 的场景，本机无此选项时该 quirk 是在**主动缩小**。
-5. **收尾、洗清与外设（EXP-18/19/14/12 → GPU-2/3、HW-01/02/03）**：删 `-nvkmsnosmooth` 无改善（洗清）；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。1920 直开后主画面干净但 Dock 仍花，直到 GPU-3 在 `Kernel → Block` 屏蔽 `com.apple.iokit.IONDRVSupport`（固件帧缓冲驱动与 NVRMFB 抢占设备）后 Dock 修复；GPU-2 的 `nvrmsettle=10000` 让接管等待从 85 秒倒计时变成明确 10 秒。其后转外设：HW-01 蓝牙、HW-02 无线、HW-03 USB 映射（UTBMap 修复 SS 口不枚举）均验证通过；HW-02 的开机 WiFi 扫描竞态已定性（早期扫描被拒、airportd 放弃，手动开关等于复位驱动），由登录延时自动 toggle 脚本绕行并验证，根因待上游。静默启动已部署（删 `-v`，Target 主版 65 / ESP 变体 1；U 盘仍落盘日志供排错）。
+5. **收尾、洗清与外设（EXP-18/19/14/12 → GPU-2/3、HW-01/02/03）**：删 `-nvkmsnosmooth` 无改善（洗清）；`-nvrmsmallbar` 对最终 BAR1/预算无任何影响（洗清）；单用户抓日志路线因环境不可用放弃。1920 直开后主画面干净但 Dock 仍花，直到 GPU-3 在 `Kernel → Block` 屏蔽 `com.apple.iokit.IONDRVSupport`（固件帧缓冲驱动与 NVRMFB 抢占设备）后 Dock 修复；GPU-2 的 `nvrmsettle=10000` 让接管等待从 85 秒倒计时变成明确 10 秒。其后转外设：HW-01 蓝牙、HW-02 无线、HW-03 USB 映射（UTBMap 修复 SS 口不枚举）均验证通过；HW-02 的开机 WiFi 扫描竞态已定性（早期扫描被拒、airportd 放弃，手动开关等于复位驱动），由登录延时自动 toggle 脚本绕行并验证，根因待上游。启动外观曾试静默主版（删 `-v`、Target=65）并已按定版规则回切：**U 盘/E: 主版跑码+写日志，ESP 则不跑码不落盘**（静默仅保留在 ESP 变体上）；另应用了系统内可逆优化 `NVRM_EVENT_WAIT=1`（`nvrm610.conf` 键，降等 GPU 的普通应用 CPU）。
 6. **间歇启动故障（2026-12-16 定性）**：偶发一次在 `final mappings` 后 GSP 固件初始化竞态 assert（`GPPut < WATCHDOG_GPFIFO_ENTRIES`）导致无显示定格，同配置重启（slide 变化）即恢复，判为间歇竞态非回归。再遇此定格先等满 3 分钟确认无进展，首次强制重启**不要** Reset NVRAM（让 bootguard 计数；连续 2 次显示失败会自关驱动回 VESA 桌面反而能进系统采日志）；反复 Reset 会清掉计数与证据。
 
 ## 仓库结构
