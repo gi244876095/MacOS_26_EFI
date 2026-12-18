@@ -88,18 +88,18 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 |---|---|
 | Lilu 1.7.3 | 补丁引擎（必须第一个） |
 | AMFIPass 1.4.1 | 与两个 AMFI boot-arg 配套（不是二选一，实测删参数即坏） |
+| CpuTopologyRebuild 2.0.2 | 大小核拓扑伪装（配合 3 条 `force HT` 补丁，CPU-02 默认模式，boot-args 不传 `ctrsmt=full`） |
 | VirtualSMC 1.3.9 + SMCProcessor + SMCSuperIO | SMC 仿真与传感器 |
 | NVMeFix 1.1.4 | NVMe 电源状态（双系统共用同一盘时保持开启） |
 | RestrictEvents 1.1.7 | 屏蔽升级提示等 |
 | RTL812xLucy 1.1.1 | 2.5GbE 有线网卡（en0） |
 | USBToolBox 1.2.0 + UTBMap v1.1 | HW-03 起改用定制映射（SS 口可枚举的关键修复，已验证）；UTBDefault 文件夹保留作回滚；UTBMap 来源为同款板参考 EFI，按仓库约定只存本地、不随仓库分发 |
 | IntelBluetoothFirmware 2.5.3 | AX211 蓝牙固件加载 |
-| IntelBTPatcher 2.5.3 | 蓝牙补丁——注意 HW-02 后被禁用（见下） |
 | BlueToolFixup 2.7.6（热修复版） | Tahoe 蓝牙修复，配 `-btlfxallowanyaddr` |
 | BTLEAdvFixup 0.9.13 | 接管 IntelBTPatcher 的同函数钩子，配 `-btleadv`；双开会 panic，二者只能留一 |
 | ForbiddenItlwm 0.7.0-beta | AX211 无线 + AWDL（AirDrop），Tahoe 专用构建，取代旧 itlwm 条目 |
 
-保持禁用的：WhateverGreen（与 NullMoth 路线不合，EXP-07 已洗清其嫌疑）、WhateverXe（核显注入残留）、NMHDA（旧声卡驱动，内核范围不含 25）、旧 itlwm（被 ForbiddenItlwm 条目替换，文件夹未删）。
+保持禁用的：WhateverGreen（与 NullMoth 路线不合，EXP-07 已洗清其嫌疑）、WhateverXe（核显注入残留）、IntelBTPatcher 2.5.3（HW-02 起被 BTLEAdvFixup 接管同函数钩子，双开会 panic）、NMHDA（旧声卡驱动，内核范围不含 25）、旧 itlwm（被 ForbiddenItlwm 条目替换，文件夹未删）、XHCI-unsupported。另：`AppleMCEReporterDisabler.kext` 与 `UTBDefault.kext` 仅文件夹留存、不在 `Kernel→Add` 列表中（不加载）；UTBDefault 作 HW-03 端口映射回滚素材。
 
 > CPU 拓扑说明：`CpuTopologyRebuild` v2.0.2 与 3 条 `force HT` 补丁在早期卡 Logo 阶段（EXP-04）曾保持禁用，2026-12-17 的 CPU-01/02 实验为性能目的重新启用并保留；上游 README 注明该栈在 verbose（`-v`）下可能偶发随机启动失败，遇早期卡死先回滚到 `ctrsmt=full` 备份（65109B）再排查。
 
@@ -144,7 +144,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
 OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
 tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（WiFi 开机竞态自动修复脚本与 LaunchAgent plist 存档；实际部署在系统卷用户目录，仓库内为副本）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
-hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）
+hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）；同目录 hackintosh.md.bakup_* 为历次同步前快照（不参与启动，仅作留证）
 ```
 
 本地磁盘另有 `archive-1401usb/` 全量存档（F: 盘 OC 日志、NullMoth 安装包与恢复镜像等），**不进本仓库**：大文件超 GitHub 单文件 100MB 上限，且日志副本含已脱敏的机器标识；版本与固件指纹都在 `tools/nullmoth-installed.sha256` 和 pkgroot 的 `SHA256SUMS`/`fw_fetch.sh` 中，可复现下载。真实 `config.plist`（含本机 SMBIOS）同样只存本地。
@@ -154,6 +154,7 @@ hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账
 - **显卡长尾（Dock 已修，预算饱和仍在）**：Dock 花屏已由 GPU-3（`Kernel → Block` 屏蔽 `IONDRVSupport`）修复，1920 直开后主画面与 Dock 均干净；但 BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB），饱和后走拷贝路径、呈现正常但 WindowServer CPU 可达约 45%，硬件 vblank 仍不锁存（运动撕裂未正式量化）。另有间歇 GSP 固件初始化竞态（`final mappings` 后定格）：先等满 3 分钟，首次强制重启不要 Reset NVRAM（让 bootguard 计数，连续失败会自关驱动回 VESA 桌面）。后续以长时定向观察为主，症状复发或 CPU 居高不下再做系统内减压单变量或向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
 - **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质，beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
 - **黑名单（实测踩过，详见台账第 4 节）**：不要开 `ReconnectGraphicsOnConnect`；不要给独显加 `-wegnoegpu`（会隐藏唯一输出）；不要套用 AMD 的 `agdpmod=pikera`；不要手动写死 `slide=`；不要整包覆盖来路不明的完整 config；不要删除任一 AMFI 参数。
+- **ESP 无日志变体待拔盘验收（2026-12-17 晚）**：ESP 上已是 65094B/`67D4D77B…`（Target=1、无 `-v`、AppleDebug=false）；12-17 曾观测到一次 ESP 启动实际加载了 65097 主版（盘上变体前后都在、二进制一致、无第二入口，判为启动窗口内被额外整包拷贝覆盖后又换回）。同步 ESP 务必严格按 0.2 第 7 条：整包 robocopy 后**最后**覆盖变体并复核哈希。同日因拔盘后 F12 菜单丢失 OpenCore 入口，已用 `bcdedit /copy {bootmgr}` 恢复到 `\EFI\OC\OpenCore.efi`（新 GUID `{3fdb0820-…}`，`{fwbootmgr}` 顺序 Windows → OpenCore），待 F12 验收新 “OpenCore” 入口：进选择器、不跑码、ESP 根目录不新增 `opencore-*.txt`；若仍跑码先挂载复核 ESP config 哈希。
 - **重置 NVRAM 的分寸**：改 boot-args 等 NVRAM 键值时 Reset 一次即可；每次开机都 Reset 会清掉 NullMoth boot guard 的计数并掩盖故障证据。
 - 本仓库仅为个人机器的排错存档，不隶属 Apple/NVIDIA/NullMoth/OpenCore 任何一方；SMBIOS 与序列号类标识一律不公开。
 
