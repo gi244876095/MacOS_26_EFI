@@ -5,6 +5,8 @@
 > 蓝牙与 WiFi（AX211）已验证可用；Dock 花屏已由 GPU-3 修复，图形线剩余为 BAR1 预算饱和与 vblank 不锁存（见下文「已知问题」）。
 >
 > 本仓库是个人排错存档：**`hackintosh.md` 是权威台账**（每次实验的配置哈希、唯一变量、日志证据、回滚方法都在里面），这份 README 只是面向读者的导览与配置速览。动手前请先读台账第 0、5、6、7 节。
+>
+> 许可：仓库作者原创的文档、脚本与配置模板采用 **MITNC-1.0（MIT + NO CLAUDE License，`LicenseRef-MITNC-1.0`）**；OpenCore、第三方 kext/驱动/资源仍遵循各自原许可证，详见文末「来源与许可」与根目录 [`LICENSE`](LICENSE)。MITNC-1.0 为 source-available 协议，不是 OSI 开源许可证。
 
 ## 目录
 
@@ -160,11 +162,12 @@ hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账
 
 ## 来源与许可
 
+- **本仓库原创内容**（仓库作者编写的 README、`hackintosh.md` 台账、`tools/` 脚本、配置模板、脱敏说明等原创文档/说明）：采用 **MITNC-1.0（MIT + NO CLAUDE License）**，SPDX 标识 `LicenseRef-MITNC-1.0`，完整文本见根目录 [`LICENSE`](LICENSE)。该协议是 **source-available**，不是 OSI 开源许可证；它排除 Anthropic, PBC、其关联方及 Claude 品牌系统。MITNC-1.0 不覆盖、不替代第三方组件或任何带有自身许可证的文件。
 - Bootloader：[OpenCore](https://github.com/acidanthera/OpenCorePkg)（Acidanthera）
 - 独显驱动：[NullMoth](https://github.com/NullMoth) 1401 构建（NVIDIA 开源 GPU 内核模块的 macOS 移植，非官方驱动）
 - 蓝牙组合依据：OpenIntelWireless `IntelBluetoothFirmware` issue #505 实测组合与 kgp-macPro 的 Tahoe 热修复构建（BlueToolFixup 2.7.6 hotfix；非官方发布版，使用前请核对来源哈希）
 - 无线驱动：[retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)（beta，测试于 AX211 + macOS 26.7.x）
 - 同款主板参考 EFI（仅对照驱动选型，未整包采用）：[Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt](https://github.com/Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt)
-- 其余 kext 见台账与 `OC/Kexts/` 内各自的 Info.plist（Lilu 生态系，遵循各项目原许可）
+- 其余 kext、OpenCore 驱动/资源见台账与 `OC/Kexts/`、`OC/Drivers/` 内各自的 Info.plist/README（Lilu 生态系及第三方项目遵循各项目原许可；本仓库不重新许可这些第三方文件）
 
 如需照着这台机器复现，请以 `hackintosh.md` 台账为准逐步验证，不要跳步合并变量——这份记录里的大部分弯路，都是合并变量或凭旧结论猜测造成的时间成本。
