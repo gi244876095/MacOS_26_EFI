@@ -1,0 +1,46 @@
+256MB zero-copy flip 测试（-nvrmflip256）当前状态与回滚
+=========================================================
+
+当前状态（2026-12-26 03:42:43 重启验证）：
+- 测试版 NVRM 已安装并加载：/Library/Extensions/NVRM.kext/Contents/MacOS/NVRM
+  SHA256 1792017c6afc239cb922e082d702493502436d8188586a9cf2ae11cbfdb0ac6d（17,397,216 B，UUID 6CB0933C-D42B-3AF8-B61E-ED7A3DA4C428）
+- 测试包：/Users/will/Applications/NullMoth ARM/build/pkgroot-phase3c12-lease-default-flip256
+  （基于 lease-default 包，仅替换 NVRM；源码分支 dev/bar1-v341-flip256 @ 78ff003）
+- 本次安装备份（旧驱动 lease-default 全部文件）：
+  /Library/NullMoth/backup-20261226-033858.BWW8qn
+- ESP config：65107 B / SHA256 05569e4bf581e137353e89c4a58d26d62710929aa5b31a1d3e4c1aa039bdc8f0
+  boot-args 末尾新增 `-nvrmflip256`（其余未动）；修改前 config 备份：
+  /Users/will/Applications/NullMoth ARM/build/flip256-test/esp-config-before-flip256-20261226-034034.plist
+  （65094 B / 67d4d77b2f0a34ff26767dfb61cd96020a734153a4bcd06a620c7c4bd8ffa50f）
+- 开机 auto-go 已接受：nvrm-flip="on"，debug.nvaccel_iop_flip=1，iop_flips 持续增长；
+  iop_fail/flip_refused/async_refused/timeouts=0，vram_refused_*=0；bootguard 03:43:37 good，无新 panic。
+- 注意：只有内置 ESP 的 config 加了 `-nvrmflip256`；本地归档 / E: / USB 1401 EFI 的 config 未改（USB 1401 作为无该参数的安全启动兜底）。文档暂未全量同步。
+
+回滚 A：仅禁用 flip，回到 copy path（保留测试版 NVRM 但不再 flip）
+---------------------------------------------------------------
+  sudo bash "/Users/will/Applications/NullMoth ARM/build/flip256-test/disable-flip256-bootarg.sh"
+  重启。`-nvrmflip256` 被移除后 auto-go 的 256MB 门限重新生效 → copy path（旧驱动也天然走 copy path）。
+
+回滚 B：恢复旧驱动 + 移除 boot-arg（完全回到测试前 lease-default）
+---------------------------------------------------------------
+  1) 移除 boot-arg：sudo bash ".../build/flip256-test/disable-flip256-bootarg.sh"
+  2) 恢复旧驱动（二选一）：
+     cd "/Users/will/Applications/NullMoth ARM/build/pkgroot-phase3c12-lease-default-flip256"
+     sudo ./uninstall.sh /Library/NullMoth/backup-20261226-033858.BWW8qn
+     或重装已验证 lease-default 包：
+     cd "/Users/will/Applications/NullMoth ARM/build/pkgroot-phase3c12-lease-default"
+     sudo env NULLMOTH_AI=0 ./install.sh
+  3) 重启。核对 NVRM 哈希应回到 e85cd7a59c194d3392f0a257883c4b1c3098a4619f88e5810c907d0357e9196d，
+     nvrm-flip="off (copy path)"，debug.nvaccel_iop_flip=0。
+
+紧急情况（重启后黑屏/无法确认）
+--------------------------------
+- 等 1–2 分钟；仍异常则强制重启。
+- 从 1401 U盘 EFI 启动（其 config 无 `-nvrmflip256`，即使加载测试版 NVRM 也回 copy path）。
+- 进系统后运行回滚 A/B；或在 Windows 挂载 ESP 恢复
+  esp-config-before-flip256-20261226-034034.plist 为 EFI/OC/config.plist 后重启（还需回滚 B 步骤 2 恢复旧驱动）。
+
+验证记录：
+- boot-flip IINA 30s：60.06 presents/s，stdev 2.14ms，p95 18.62ms，max 36.5ms，0 missed/skipped/timeouts（reports/iop-pacing/iina-bootflip-20261226-034459/）
+- boot-flip 抖音 30s：41.4 presents/s（WindowServer 按内容提交；间隔 16/33ms），0 missed/skipped/timeouts/refused（reports/iop-pacing/douyin-bootflip-20261226-034649/）
+- 运行时 flip 探针与对比：reports/flip256/probe-20261226-021259.txt、probe-20261226-021540.txt、reports/iop-pacing/COMPARISON-FLIP-20261226.md

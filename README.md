@@ -57,7 +57,7 @@ Re-Size BAR            = Disabled / 无此项（RTX 2070 不支持，属正常�
 | Bootloader | OpenCore（1401 工具内置版本），SMBIOS = `MacPro7,1` |
 | 显卡驱动 | **NullMoth 3.4.1**（1401 构建）：以 NVIDIA Linux 620.70.06 开源内核模块为基础移植到 XNU，GSP 固件 `gsp_tu10x.bin`/`gsp_ga10x.bin` 等四个文件，驱动 kext 装在系统 `/Library/Extensions` 并打进 AuxiliaryKernelExtensions.kc（不在 OC 的 Kexts 里） |
 | SIP | 自定义 `csr-active-config = 0x0A43`（NullMoth 安装脚本要求） |
-| 必需 boot-args（NullMoth `install.sh` 明示，缺一不可） | `nvfb=1 nvaccel=1 amfi_get_out_of_my_way=0x1 amfi=0x80`，外加 `gfxrst=4`（撕裂修复） |
+| 必需 boot-args（NullMoth `install.sh` 明示，缺一不可） | `nvfb=1 nvaccel=1 amfi_get_out_of_my_way=0x1 amfi=0x80`，外加 `gfxrst=4`（撕裂修复）；2026-12-26 起 ESP 测试版 NVRM 另加 `-nvrmflip256`（默认 copy path） |
 
 ## 当前配置速览（HW-03 + GPU-2/GPU-3 + 跑码主版）
 
@@ -145,7 +145,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 ```
 BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
 OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
-tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（旧 WiFi 开机自动 toggle 脚本与 LaunchAgent plist 存档，2026-12-26 起已禁用）、wifi-alpha2-rollback/（ForbiddenItlwm 0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 ROLLBACK.txt、回滚/部署/诊断脚本；1401 U 盘另见 NullMothRollback/wifi-alpha2/）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
+tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（旧 WiFi 开机自动 toggle 脚本与 LaunchAgent plist 存档，2026-12-26 起已禁用）、wifi-alpha2-rollback/（ForbiddenItlwm 0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 ROLLBACK.txt、回滚/部署/诊断脚本；1401 U 盘另见 NullMothRollback/wifi-alpha2/）、flip256-test/（2026-12-26 256MB zero-copy flip `-nvrmflip256` 测试的回滚脚本、ROLLBACK.txt 与对比报告）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
 hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）；同目录 hackintosh.md.bakup_* 为历次同步前快照（不参与启动，仅作留证）
 ```
 
@@ -153,7 +153,7 @@ hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账
 
 ## 已知问题与注意事项
 
-- **显卡长尾（Dock 已修，预算饱和仍在）**：Dock 花屏已由 GPU-3（`Kernel → Block` 屏蔽 `IONDRVSupport`）修复，1920 直开后主画面与 Dock 均干净；但 BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB），饱和后走拷贝路径、呈现正常但 WindowServer CPU 可达约 45%，硬件 vblank 仍不锁存（运动撕裂未正式量化）。另有间歇 GSP 固件初始化竞态（`final mappings` 后定格）：先等满 3 分钟，首次强制重启不要 Reset NVRAM（让 bootguard 计数，连续失败会自关驱动回 VESA 桌面）。后续以长时定向观察为主，症状复发或 CPU 居高不下再做系统内减压单变量或向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
+- **显卡（2026-12-26 更新：256MB zero-copy flip 测试启用）**：Dock 花屏已由 GPU-3（`Kernel → Block` 屏蔽 `IONDRVSupport`）修复；2026-12-26 03:42 起 ESP 安装测试版 NVRM（`build/pkgroot-phase3c12-lease-default-flip256`，源码分支 `dev/bar1-v341-flip256` @ `9a9baed`，仅 NVRM 改为 opt-in `-nvrmflip256`，哈希 `1792017c…`），ESP config 65107B/`05569e4b…` 的 boot-args 追加 `-nvrmflip256`（本地 F/E/USB 1401 EFI 的 config 未加该参数）。重启后 `nvrm-flip="on"`、`debug.nvaccel_iop_flip=1`、`iop_flips` 持续增长；IINA boot-flip 60.06 presents/s、stdev 2.14ms（copy path 为 7.55ms），0 missed/skipped/timeouts/refused；用户确认撕裂消失且更流畅；`bootguard` 03:43:37 good、无新 panic；运行 8 分钟 `iop_fail/refused/timeouts` 全 0。旧 lease-default 驱动 + 65094B config 可由 `tools/flip256-test/ROLLBACK.txt` 回滚（安装备份 `/Library/NullMoth/backup-20261226-033858.BWW8qn`）。历史 copy path 的 BAR1 饱和/待机说明见台账 0.3/DEV-0131。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
 - **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质（ForbiddenItlwm 当前为 0.8.0-alpha.2、BTLEAdvFixup 0.9.15），alpha/beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
 - **黑名单（实测踩过，详见台账第 4 节）**：不要开 `ReconnectGraphicsOnConnect`；不要给独显加 `-wegnoegpu`（会隐藏唯一输出）；不要套用 AMD 的 `agdpmod=pikera`；不要手动写死 `slide=`；不要整包覆盖来路不明的完整 config；不要删除任一 AMFI 参数。
 - **ESP 无日志变体待拔盘验收（2026-12-17 晚）**：ESP 上已是 65094B/`67D4D77B…`（Target=1、无 `-v`、AppleDebug=false）；12-17 曾观测到一次 ESP 启动实际加载了 65097 主版（盘上变体前后都在、二进制一致、无第二入口，判为启动窗口内被额外整包拷贝覆盖后又换回）。同步 ESP 务必严格按 0.2 第 7 条：整包 robocopy 后**最后**覆盖变体并复核哈希。同日因拔盘后 F12 菜单丢失 OpenCore 入口，已用 `bcdedit /copy {bootmgr}` 恢复到 `\EFI\OC\OpenCore.efi`（新 GUID `{3fdb0820-…}`，`{fwbootmgr}` 顺序 Windows → OpenCore），待 F12 验收新 “OpenCore” 入口：进选择器、不跑码、ESP 根目录不新增 `opencore-*.txt`；若仍跑码先挂载复核 ESP config 哈希。
