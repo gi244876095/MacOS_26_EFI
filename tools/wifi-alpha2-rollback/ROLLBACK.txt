@@ -1,0 +1,82 @@
+NullMoth WiFi 驱动升级（方案 B）回滚记录 — 2026-12-26
+=========================================================
+
+当前部署（内置硬盘 ESP /dev/disk0s1 升级，已于 2026-12-26 01:21:15 重启验证 PASS（9/9）；本地归档 + 1401 U盘已同步新版，E: 待 Windows）：
+- ForbiddenItlwm.kext : 0.7.0-beta.4 -> 0.8.0-alpha.2
+    旧二进制 SHA256 5a39e88aa9ae14c3de60e950735dc83cbdd022126f02d603e3704252b9d21451  (16,307,184 B)
+    新二进制 SHA256 e3837702665406cc9725c483ee27e1833a8177cc61d9f948a28325bf744813f3  (17,185,392 B)
+- BTLEAdvFixup.kext : 0.9.13 -> 0.9.15
+    旧二进制 SHA256 6b51add393c1bc7714af52ffc98890681d47f6b4ca28ff4ead7935b89cfd1a86  (73,624 B)
+    新二进制 SHA256 a0a3a495699a504fc020c64b1bcd7bb64bdb18a8f0261021d22ed26034b4dc2e  (94,016 B)
+- config.plist 未改：65094 B / SHA256 67d4d77b2f0a34ff26767dfb61cd96020a734153a4bcd06a620c7c4bd8ffa50f
+  （ESP 无日志变体；boot-args 仍含 -btleadv；未动 EFI/Microsoft、BOOT；未 Reset NVRAM）
+- 官方包校验：
+    ForbiddenItlwm-0.8.0-alpha.2-Tahoe.zip SHA256 7c50b2612448f011b51ac1bdccc149c731b49a45c36af2d30d20c57783e7757a
+    BTLEAdvFixup-0.9.15-Tahoe.zip        SHA256 bc47004756fb289946c460a5d3ee9dfbc0f8b10a484fc10c3b041ed849e6268c
+- 部署记录：build/wifi-0.8.0-alpha.2/stage/deploy-result-20261226-010154.txt
+- 修改日志：build/wifi-0.8.0-alpha.2/stage/deploy-osascript.log
+
+备份位置：
+- ESP 旧 kext + config 快照（root 属主，需 sudo 读）：
+    /Users/will/Applications/NullMoth ARM/build/wifi-0.8.0-alpha.2/stage/backup-20261226-010154/
+- 旧 kext 干净副本（回滚脚本读取，will 属主）：
+    /Users/will/Applications/NullMoth ARM/build/wifi-0.8.0-alpha.2/stage/rollback/Kexts/
+- 旧版来源：
+    /Users/will/Applications/Mac/EFI/OC/Kexts/ForbiddenItlwm.kext.bak_0.7.0-beta.4/ 与 BTLEAdvFixup.kext.bak_0.9.13/
+    /Volumes/1401/EFI/OC/Kexts/  (同上 .bak_*；1401 盘)
+    /Volumes/1401/NullMothRollback/wifi-alpha2/rollback-Kexts/
+    /Volumes/new disk/Mac/EFI/OC/Kexts/  (E: 当前仍为旧版，待 Windows 同步)
+- 验证记录：reports/wifi-boot-check/20261226-012230/（PASS 9/9；无脚本自动连接，无固件启动失败，无新 panic）
+- 相关脚本：
+    .../build/wifi-0.8.0-alpha.2/stage/rollback-esp.sh   （回滚 ESP）
+    .../build/wifi-0.8.0-alpha.2/stage/deploy-esp.sh     （重新部署）
+    .../build/wifi-0.8.0-alpha.2/wifi-boot-check.sh      （只读开机诊断）
+
+回滚方法 A：macOS 能启动/能进终端（推荐）
+-----------------------------------------
+    sudo bash "/Users/will/Applications/NullMoth ARM/build/wifi-0.8.0-alpha.2/stage/rollback-esp.sh"
+
+脚本行为：校验旧 kext 哈希 -> 挂载 /dev/disk0s1（卷标 NO NAME，209715200 B）-> 把当前 ESP kext 备份到
+stage/backup-rollback-<时间戳>/ -> 用 stage/rollback/Kexts/ 的 0.7.0-beta.4 + 0.9.13 替换两个 kext ->
+复制后校验旧哈希 -> 自动卸载 ESP。完成后重启即可（config 未改，无需动 config，不要 Reset NVRAM）。
+
+如需一并恢复自动开关脚本（可选，仅回滚驱动后可考虑）：
+    mv ~/Library/LaunchAgents/com.will.wifi-autofix.plist.disabled ~/Library/LaunchAgents/com.will.wifi-autofix.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.will.wifi-autofix.plist
+（其备份同时在 stage/wifi-autofix-disabled-20261226/ 与 EFI/tools/wifi-autofix-silent/。）
+
+回滚方法 B：macOS 无法启动，进 Windows 恢复
+-------------------------------------------
+注意：只替换 ESP 上的两个 kext 目录，绝不动 S:\EFI\Microsoft、BOOT 或其他目录；勿整体镜像 ESP；无需动 config。
+
+1. 进 Windows（Windows Boot Manager）。
+2. 管理员 cmd/PowerShell 挂载 ESP：
+       mountvol S: /s
+   （若不用 S:，替换为实际盘符；不要格式化）
+3. 用旧版 kext 替换 ESP 上两个目录（当前 E: 的 OC\Kexts 仍是旧版；若已同步新版，或可用 1401 U盘
+   F:\NullMothRollback\wifi-alpha2\rollback-Kexts\ 或 F:\EFI\OC\Kexts\*.bak_0.7.0-beta.4 / .bak_0.9.13）：
+       robocopy E:\EFI\OC\Kexts\ForbiddenItlwm.kext S:\EFI\OC\Kexts\ForbiddenItlwm.kext /MIR
+       robocopy E:\EFI\OC\Kexts\BTLEAdvFixup.kext S:\EFI\OC\Kexts\BTLEAdvFixup.kext /MIR
+   （若 E: 已变新版：源路径改为 ...\ForbiddenItlwm.kext.bak_0.7.0-beta.4 与 ...\BTLEAdvFixup.kext.bak_0.9.13，
+     并在 robocopy 前先删掉目标目录内的旧文件。）
+4. 校验旧哈希（PowerShell）：
+       Get-FileHash S:\EFI\OC\Kexts\ForbiddenItlwm.kext\Contents\MacOS\ForbiddenItlwm -Algorithm SHA256
+         -> 5A39E88AA9AE14C3DE60E950735DC83CBBDD022126F02D603E3704252B9D21451
+       Get-FileHash S:\EFI\OC\Kexts\BTLEAdvFixup.kext\Contents\MacOS\BTLEAdvFixup -Algorithm SHA256
+         -> 6B51ADD393C1BC7714AF52FFC98890681D47F6B4CA28FF4EAD7935B89CFD1A86
+5. 卸载 ESP：
+       mountvol S: /d
+6. 重启进入 macOS。验证 ioreg ItlwmAWDLInterfaceBuild 回到 forbidden-0.7.0-beta.4，
+   kmutil showloaded 显示 ForbiddenItlwm (0.7.0) 与 BTLEAdvFixup (0.9.13)。
+
+回滚后核对：
+    bash "/Users/will/Applications/NullMoth ARM/build/wifi-0.8.0-alpha.2/wifi-boot-check.sh"
+  （旧版下脚本会因期望 0.8.0-alpha.2 而报 CHECK，但应显示旧版 build、0.7.0/0.9.13 已加载且 Wi-Fi 连接正常。）
+
+补充：如果只是新版默认 WPA3 导致无法加入网络（不回滚驱动）：
+    在 config.plist 的 boot-args 末尾加 `-itlwmnowpa3` 可回退 WPA2（当前未加；改前备份并用 plutil -lint 校验）。
+
+权威记录：
+- /Users/will/Applications/Mac/EFI/hackintosh.md（HW-02 条末 "2026-12-26 方案 B 升级" 与 0.3 待同步）
+- /Users/will/Applications/NullMoth ARM/DEBUG.md（DEV-0130）
+- /Users/will/Applications/NullMoth ARM/build/wifi-0.8.0-alpha.2/stage/README.txt

@@ -98,8 +98,8 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 | USBToolBox 1.2.0 + UTBMap v1.1 | HW-03 起改用定制映射（SS 口可枚举的关键修复，已验证）；UTBDefault 文件夹保留作回滚；UTBMap 来源为同款板参考 EFI，按仓库约定只存本地、不随仓库分发 |
 | IntelBluetoothFirmware 2.5.3 | AX211 蓝牙固件加载 |
 | BlueToolFixup 2.7.6（热修复版） | Tahoe 蓝牙修复，配 `-btlfxallowanyaddr` |
-| BTLEAdvFixup 0.9.13 | 接管 IntelBTPatcher 的同函数钩子，配 `-btleadv`；双开会 panic，二者只能留一 |
-| ForbiddenItlwm 0.7.0-beta | AX211 无线 + AWDL（AirDrop），Tahoe 专用构建，取代旧 itlwm 条目 |
+| BTLEAdvFixup 0.9.15 | 接管 IntelBTPatcher 的同函数钩子，配 `-btleadv`；双开会 panic，二者只能留一；2026-12-26 随 ForbiddenItlwm 0.8.0-alpha.2 升级 |
+| ForbiddenItlwm 0.8.0-alpha.2 | AX211 无线 + AWDL（AirDrop），Tahoe 专用构建，取代旧 itlwm 条目；2026-12-26 升级修复开机固件启动等待/重试（开机无脚本自动连接已验证 PASS）；旧版保留 `OC/Kexts/*.bak_*` 与 `tools/wifi-alpha2-rollback/` |
 
 保持禁用的：WhateverGreen（与 NullMoth 路线不合，EXP-07 已洗清其嫌疑）、WhateverXe（核显注入残留）、IntelBTPatcher 2.5.3（HW-02 起被 BTLEAdvFixup 接管同函数钩子，双开会 panic）、NMHDA（旧声卡驱动，内核范围不含 25）、旧 itlwm（被 ForbiddenItlwm 条目替换，文件夹未删）、XHCI-unsupported。另：`AppleMCEReporterDisabler.kext` 与 `UTBDefault.kext` 仅文件夹留存、不在 `Kernel→Add` 列表中（不加载）；UTBDefault 作 HW-03 端口映射回滚素材。
 
@@ -113,7 +113,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 | 登录 / 桌面 | ✅（EXP-16 起） | 1920 直开后主画面干净 |
 | 图形加速 | 🟡 | NullMoth 硬件加速在跑；Dock 花屏已由 GPU-3 修复、主画面与 Dock 均干净。剩余长尾：BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB，饱和后走拷贝路径、WindowServer CPU 可达约 45%，呈现正常）、硬件 vblank 不锁存（运动撕裂未正式量化） |
 | 蓝牙 | ✅（HW-01） | 可开关、可配对；EDIFIER 耳机默认输入输出 + HFP 麦克风正常 |
-| WiFi / AirDrop | ✅（HW-02；开机竞态已绕行） | en1 可连可重连、隔空投送与接力可用；ForbiddenItlwm 为 beta 驱动。开机早期扫描竞态（列表空、需手动开关）已定性，登录延时自动 toggle 脚本已部署并验证（`tools/wifi-autofix-silent/`，用户级 LaunchAgent），日常无需手动处理 |
+| WiFi / AirDrop | ✅（HW-02；2026-12-26 方案 B 升级验证 PASS） | en1 可连可重连、隔空投送与接力可用；ForbiddenItlwm 0.8.0-alpha.2 + BTLEAdvFixup 0.9.15（Tahoe 构建）已修复开机 Wi-Fi 不自动连接（固件 ALIVE 等待 1s→3s + 失败最多再重试 2 次，另有扫描 20s 超时）；2026-12-26 01:21 无脚本重启验证 PASS（airportd +3.6s 发现 en1、+13.8s 关联、LinkQuality 100、网关 0% 丢包、无 `driver not available`）。旧登录延时自动 toggle 脚本已禁用（plist 改 `.disabled`，脚本/plist 仅存档于 `tools/wifi-autofix-silent/`），回滚 kit 在 `tools/wifi-alpha2-rollback/`（详见台账 HW-02 与 DEV-0130） |
 | 有线网络 | ✅ | en0 正常 |
 | 音频 | ✅ | ALC897 模拟口 + 蓝牙耳机均正常（NullMoth NMXAudio） |
 | 双系统时钟 | 🟡 | Windows 侧已修（`RealTimeIsUniversal=1` + W32Time 自动对时）；macOS 侧待来回切换验证 |
@@ -145,7 +145,7 @@ nvfbheads=4 -btlfxallowanyaddr -btleadv nvrmsettle=10000
 ```
 BOOT/            OpenCore 的 BOOTx64.efi（ESP 上对应 EFI\BOOT，同步时只替换这一个文件）
 OC/              OpenCore 主目录：config.plist.template（脱敏模板）、ACPI/Drivers/Kexts/Resources
-tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（WiFi 开机竞态自动修复脚本与 LaunchAgent plist 存档；实际部署在系统卷用户目录，仓库内为副本）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
+tools/           历次诊断脚本与结果日志（exp09–exp15）、wifi-autofix-silent/（旧 WiFi 开机自动 toggle 脚本与 LaunchAgent plist 存档，2026-12-26 起已禁用）、wifi-alpha2-rollback/（ForbiddenItlwm 0.8.0-alpha.2 + BTLEAdvFixup 0.9.15 的 ROLLBACK.txt、回滚/部署/诊断脚本；1401 U 盘另见 NullMothRollback/wifi-alpha2/）、nullmoth-installed.sha256（已装载荷校验清单）、system-profile.json（同款板 ref 参考文件夹只存本地、不在仓库内）
 hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账（EXP-01 起）、同步规程（0.5 节为 ESP/远端分发清单）；同目录 hackintosh.md.bakup_* 为历次同步前快照（不参与启动，仅作留证）
 ```
 
@@ -154,7 +154,7 @@ hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账
 ## 已知问题与注意事项
 
 - **显卡长尾（Dock 已修，预算饱和仍在）**：Dock 花屏已由 GPU-3（`Kernel → Block` 屏蔽 `IONDRVSupport`）修复，1920 直开后主画面与 Dock 均干净；但 BAR1 预算饱和仍在（约 6 分钟桌面活动后拒绝计数达数千、mapped 209MB/218MB），饱和后走拷贝路径、呈现正常但 WindowServer CPU 可达约 45%，硬件 vblank 仍不锁存（运动撕裂未正式量化）。另有间歇 GSP 固件初始化竞态（`final mappings` 后定格）：先等满 3 分钟，首次强制重启不要 Reset NVRAM（让 bootguard 计数，连续失败会自关驱动回 VESA 桌面）。后续以长时定向观察为主，症状复发或 CPU 居高不下再做系统内减压单变量或向上游反馈。**禁止低→高切换分辨率试错**（切上去必花、须强制重启）。
-- **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质，beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
+- **实验性驱动警告**：NullMoth 与 ForbiddenItlwm/BTLEAdvFixup 均为实验性质（ForbiddenItlwm 当前为 0.8.0-alpha.2、BTLEAdvFixup 0.9.15），alpha/beta 驱动可能 panic 或丢网络/蓝牙；改 EFI 前先备份当前能启动的那一份并核对哈希，失败按台账回滚，不要连改第二处。
 - **黑名单（实测踩过，详见台账第 4 节）**：不要开 `ReconnectGraphicsOnConnect`；不要给独显加 `-wegnoegpu`（会隐藏唯一输出）；不要套用 AMD 的 `agdpmod=pikera`；不要手动写死 `slide=`；不要整包覆盖来路不明的完整 config；不要删除任一 AMFI 参数。
 - **ESP 无日志变体待拔盘验收（2026-12-17 晚）**：ESP 上已是 65094B/`67D4D77B…`（Target=1、无 `-v`、AppleDebug=false）；12-17 曾观测到一次 ESP 启动实际加载了 65097 主版（盘上变体前后都在、二进制一致、无第二入口，判为启动窗口内被额外整包拷贝覆盖后又换回）。同步 ESP 务必严格按 0.2 第 7 条：整包 robocopy 后**最后**覆盖变体并复核哈希。同日因拔盘后 F12 菜单丢失 OpenCore 入口，已用 `bcdedit /copy {bootmgr}` 恢复到 `\EFI\OC\OpenCore.efi`（新 GUID `{3fdb0820-…}`，`{fwbootmgr}` 顺序 Windows → OpenCore），待 F12 验收新 “OpenCore” 入口：进选择器、不跑码、ESP 根目录不新增 `opencore-*.txt`；若仍跑码先挂载复核 ESP config 哈希。
 - **重置 NVRAM 的分寸**：改 boot-args 等 NVRAM 键值时 Reset 一次即可；每次开机都 Reset 会清掉 NullMoth boot guard 的计数并掩盖故障证据。
@@ -166,7 +166,7 @@ hackintosh.md    权威台账：节点记录、基线、黑名单、实验台账
 - Bootloader：[OpenCore](https://github.com/acidanthera/OpenCorePkg)（Acidanthera）
 - 独显驱动：[NullMoth](https://github.com/NullMoth) 1401 构建（NVIDIA 开源 GPU 内核模块的 macOS 移植，非官方驱动）
 - 蓝牙组合依据：OpenIntelWireless `IntelBluetoothFirmware` issue #505 实测组合与 kgp-macPro 的 Tahoe 热修复构建（BlueToolFixup 2.7.6 hotfix；非官方发布版，使用前请核对来源哈希）
-- 无线驱动：[retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)（beta，测试于 AX211 + macOS 26.7.x）
+- 无线驱动：[retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)（0.8.0-alpha.2 当前使用，测试于 AX211 + macOS 26.7.x；0.7.0-beta.4 旧版保留作回滚）
 - 同款主板参考 EFI（仅对照驱动选型，未整包采用）：[Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt](https://github.com/Jonnnnnah/Hackintosh-Gigabyte-B760M-Aorus-Elite-AX-13600K-6600xt)
 - 其余 kext、OpenCore 驱动/资源见台账与 `OC/Kexts/`、`OC/Drivers/` 内各自的 Info.plist/README（Lilu 生态系及第三方项目遵循各项目原许可；本仓库不重新许可这些第三方文件）
 
