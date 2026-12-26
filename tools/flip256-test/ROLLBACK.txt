@@ -5,7 +5,9 @@
 - 测试版 NVRM 已安装并加载：/Library/Extensions/NVRM.kext/Contents/MacOS/NVRM
   SHA256 1792017c6afc239cb922e082d702493502436d8188586a9cf2ae11cbfdb0ac6d（17,397,216 B，UUID 6CB0933C-D42B-3AF8-B61E-ED7A3DA4C428）
 - 测试包：/Users/will/Applications/NullMoth ARM/build/pkgroot-phase3c12-lease-default-flip256
-  （基于 lease-default 包，仅替换 NVRM；源码分支 dev/bar1-v341-flip256 @ 78ff003）
+  （基于 lease-default 包，仅替换 NVRM；源码分支 dev/bar1-v341-flip256 @ 9a9baed，代码 78ff003；已 fast-forward 合并入 main @ ab58c27 并推 origin）
+- U 盘测试包：/Volumes/1401/NullMothRollback/custom-builds/pkgroot-phase3c12-lease-default-flip256.tar.gz
+  （189,893,233 B，SHA256 a412e60e0db8173ce2cb06aea603cbe8400f10c1fea6576c58124eed6956ba02，164 entries）
 - 本次安装备份（旧驱动 lease-default 全部文件）：
   /Library/NullMoth/backup-20261226-033858.BWW8qn
 - ESP config：65107 B / SHA256 05569e4bf581e137353e89c4a58d26d62710929aa5b31a1d3e4c1aa039bdc8f0
@@ -14,7 +16,12 @@
   （65094 B / 67d4d77b2f0a34ff26767dfb61cd96020a734153a4bcd06a620c7c4bd8ffa50f）
 - 开机 auto-go 已接受：nvrm-flip="on"，debug.nvaccel_iop_flip=1，iop_flips 持续增长；
   iop_fail/flip_refused/async_refused/timeouts=0，vram_refused_*=0；bootguard 03:43:37 good，无新 panic。
-- 注意：只有内置 ESP 的 config 加了 `-nvrmflip256`；本地归档 / E: / USB 1401 EFI 的 config 未改（USB 1401 作为无该参数的安全启动兜底）。文档暂未全量同步。
+- 2026-12-26 04:20 同步 U 盘后：U 盘 EFI 与本地归档的 main config 也已追加 `-nvrmflip256`：
+  **65110 B / SHA256 4a8502de73d32e9fc99537c4d4537f0d79cf3eae5c340c032f4a75dbdef2fdc7**
+  （原 65097 B / ff5c53995fc521c5d55375fd22619467661c704bcf3619790b3a9a3099a48c93 备份为
+   EFI/OC/config.plist.bakup_before_flip256_20261226）；因此 U 盘 EFI 启动同样会启用 flip。
+  E:（new disk）config 仍为旧 65097B 无该参数，待 Windows 同步。内置 ESP 原无参数 config 备份仍在
+  esp-config-before-flip256-20261226-034034.plist。文档已同步 U 盘并记录 main merge 状态。
 
 回滚 A：仅禁用 flip，回到 copy path（保留测试版 NVRM 但不再 flip）
 ---------------------------------------------------------------
@@ -36,7 +43,7 @@
 紧急情况（重启后黑屏/无法确认）
 --------------------------------
 - 等 1–2 分钟；仍异常则强制重启。
-- 从 1401 U盘 EFI 启动（其 config 无 `-nvrmflip256`，即使加载测试版 NVRM 也回 copy path）。
+- 若 boot-arg 导致异常：把 U 盘 `EFI/OC/config.plist.bakup_before_flip256_20261226` 改名回 `config.plist`（可在 Windows 里操作，U 盘 FAT32），从 U 盘 EFI 启动 → copy path（测试版 NVRM 无 boot-arg 仍走 copy path）；或直接在当前系统/Windows 恢复内置 ESP 的 config 备份。
 - 进系统后运行回滚 A/B；或在 Windows 挂载 ESP 恢复
   esp-config-before-flip256-20261226-034034.plist 为 EFI/OC/config.plist 后重启（还需回滚 B 步骤 2 恢复旧驱动）。
 
